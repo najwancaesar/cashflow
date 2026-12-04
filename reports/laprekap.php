@@ -3,9 +3,10 @@ ob_start();
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 
-session_start();
-include __DIR__ . "/../../includes/koneksi.php";
-include_once __DIR__ . "/../../includes/csrf_helper.php";
+require_once __DIR__ . "/../includes/session_init.php";
+cashflow_start_session();
+include __DIR__ . "/../includes/koneksi.php";
+include_once __DIR__ . "/../includes/csrf_helper.php";
 
 function report_abort($statusCode, $message)
 {
@@ -706,10 +707,10 @@ $labelKategoriRingkas = $supportsKategori ? $selectedKategoriLabel : 'Tidak meng
 $labelWalletRingkas = $supportsWallet ? $selectedWalletLabel : 'Tidak menggunakan wallet';
 $periodeLabel = date('d M Y', strtotime($tgl_awal)) . ' s/d ' . date('d M Y', strtotime($tgl_akhir));
 $copyrightYear = date('Y');
-$reportLogoPath = realpath(__DIR__ . '/../../assets/img/logocv.jpg');
+$reportLogoPath = realpath(__DIR__ . '/../assets/img/logocv.jpg');
 $hasReportLogo = $reportLogoPath !== false && is_file($reportLogoPath);
 $reportLogoPdfPath = $hasReportLogo ? str_replace('\\', '/', $reportLogoPath) : '';
-$reportLogoWebPath = '../../assets/img/logocv.jpg';
+$reportLogoWebPath = '../assets/img/logocv.jpg';
 
 if ($output === 'csv') {
     $filename = build_report_filename($tabel, $tgl_awal, $tgl_akhir, 'csv');
@@ -874,7 +875,8 @@ if ($output === 'csv') {
 if ($output === 'pdf') {
     // TCPDF 6.2.26 emits PHP 8.3 deprecation notices while loading legacy signatures.
     error_reporting(error_reporting() & ~E_DEPRECATED & ~E_USER_DEPRECATED);
-    require_once(__DIR__ . '/tcpdf_include.php');
+    require_once __DIR__ . '/../tcpdf/config/tcpdf_config.php';
+    require_once __DIR__ . '/../tcpdf/tcpdf.php';
 
     if (!class_exists('CashFlowReportPdf')) {
         class CashFlowReportPdf extends TCPDF

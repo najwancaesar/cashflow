@@ -19,7 +19,7 @@ $kategoriOptions = [
 ];
 $walletOptions = [];
 $reportLogoPath = 'assets/img/logocv.jpg';
-$hasReportLogo = is_file(__DIR__ . '/' . $reportLogoPath);
+$hasReportLogo = is_file(dirname(__DIR__) . '/' . $reportLogoPath);
 
 if ($userYangSedangLogin > 0) {
     $kategoriQuery = "SELECT id_kategori, nama_kategori, tipe_kategori
@@ -91,7 +91,7 @@ if ($userYangSedangLogin > 0) {
                             <p class="report-form-subtitle mb-0">Laporan transaksi pribadi</p>
                         </div>
                     </div>
-                    <form method="POST" action="tcpdf/examples/laprekap.php" target="_blank" id="formLaporan">
+                    <form method="POST" action="reports/laprekap.php" target="_blank" id="formLaporan">
                         <?= csrf_input() ?>
                         <input type="hidden" name="output" id="output" value="print">
                         <div class="row">
