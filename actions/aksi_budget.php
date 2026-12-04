@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . "/../includes/session_init.php";
+cashflow_start_session();
 include __DIR__ . "/../includes/koneksi.php";
 include_once __DIR__ . "/../includes/csrf_helper.php";
 include_once __DIR__ . "/../includes/sweetalert_helper.php";

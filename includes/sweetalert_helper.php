@@ -1,11 +1,10 @@
 <?php
+require_once __DIR__ . '/session_init.php';
 
 if (!function_exists('ensure_cashflow_session')) {
     function ensure_cashflow_session()
     {
-        if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
-            session_start();
-        }
+        cashflow_start_session();
     }
 }
 

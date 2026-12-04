@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/session_init.php';
 
 if (!function_exists('activity_log_table_exists')) {
     function activity_log_table_exists($con)
@@ -45,9 +46,7 @@ if (!function_exists('record_activity')) {
                 return false;
             }
 
-            if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
-                session_start();
-            }
+            cashflow_start_session();
 
             $userId = $userId !== null ? (int) $userId : (int) ($_SESSION['id_user'] ?? 0);
             $dbUserId = $userId > 0 ? $userId : null;
