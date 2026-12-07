@@ -437,21 +437,6 @@ body.g-sidenav-show {
 }
 
 @media (max-width: 767.98px) {
-    .app-main-content .modal-dialog {
-        max-height: calc(100dvh - 1.5rem);
-        margin: 0.75rem;
-    }
-
-    .app-main-content .modal-content {
-        max-height: calc(100dvh - 1.5rem);
-        overflow: hidden;
-    }
-
-    .app-main-content .modal-body {
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
     .cashflow-quick-add-modal .modal-dialog {
         min-height: 100%;
         align-items: flex-end;
@@ -1689,45 +1674,6 @@ table.dataTable thead th.action-col {
         width: 100%;
     }
 
-    .app-main-content .modal-dialog {
-        max-width: calc(100% - 1.5rem);
-        margin: 0.75rem auto;
-        transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .app-main-content .modal.fade .modal-dialog {
-        transform: translateY(10px) scale(0.985);
-    }
-
-    .app-main-content .modal.show .modal-dialog {
-        transform: translateY(0) scale(1);
-    }
-
-    .app-main-content .modal-content {
-        max-height: calc(100vh - 1.5rem);
-        overflow: hidden;
-        border-radius: 1rem;
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
-    }
-
-    .app-main-content .modal-body {
-        max-height: calc(100vh - 12.5rem);
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        padding: 1rem;
-    }
-
-    .app-main-content .modal-footer {
-        gap: 0.5rem;
-        flex-wrap: wrap;
-        padding: 0.75rem 1rem 1rem;
-    }
-
-    .app-main-content .modal-footer .btn {
-        flex: 1 1 100%;
-        margin: 0 !important;
-    }
-
     .app-main-content .dropdown-item {
         min-height: 42px;
         border-radius: 0.75rem;
@@ -2169,37 +2115,6 @@ table.dataTable thead th.action-col {
     #formLaporan .report-action {
         flex: 1 1 100%;
         min-height: 44px;
-    }
-
-    .app-main-content .modal-body .row {
-        margin-right: 0;
-        margin-left: 0;
-        row-gap: 0.35rem;
-    }
-
-    .app-main-content .modal-body label,
-    .app-main-content .modal-body .form-label {
-        margin-bottom: 0.35rem;
-        color: #344767;
-        font-size: 0.86rem;
-        font-weight: 700;
-    }
-
-    .app-main-content .modal-body .input-group-outline {
-        margin-bottom: 0.2rem;
-    }
-
-    .app-main-content .modal-header .bg-gradient-info {
-        align-items: center;
-        min-height: 58px;
-    }
-
-    .app-main-content .modal-header .btn-close {
-        min-width: 38px;
-        min-height: 38px;
-        border-radius: 0.75rem;
-        background-color: rgba(255, 255, 255, 0.84);
-        opacity: 1;
     }
 
     .app-main-content .table td.align-middle > a,
@@ -2647,19 +2562,25 @@ table.dataTable thead th.action-col {
     }
 
     .app-main-content .category-budget-modal .modal-footer {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 0.55rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
     }
 
     .app-main-content .category-budget-modal .budget-category-form {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: 100%;
+        overflow: hidden;
         margin-top: 0;
     }
 
     .app-main-content .category-budget-modal .modal-footer .btn {
-        width: 100%;
-        min-height: 44px;
+        flex: 1 1 calc(50% - 0.25rem);
+        width: auto;
+        min-height: 40px;
         margin: 0 !important;
     }
 }
@@ -3119,9 +3040,208 @@ table.dataTable thead th.action-col {
     }
 }
 
+/* ============================================================
+   Phase 5: Mobile Modal Viewport Optimization (<=767.98px & <=575.98px)
+   Desktop (>=768px / >=1200px) tidak diubah.
+   ============================================================ */
+@media (max-width: 767.98px) {
+    .app-main-content .modal .modal-dialog {
+        width: calc(100% - 1.5rem);
+        max-width: calc(100% - 1.5rem);
+        height: auto;
+        max-height: calc(100vh - 1.5rem);
+        max-height: calc(100dvh - 1.5rem);
+        margin: 0.75rem auto;
+        display: flex;
+        align-items: center;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .app-main-content .modal.fade .modal-dialog {
+        transform: translateY(10px) scale(0.985);
+    }
+
+    .app-main-content .modal.show .modal-dialog {
+        transform: translateY(0) scale(1);
+    }
+
+    .app-main-content .modal .modal-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-height: calc(100vh - 1.5rem);
+        max-height: calc(100dvh - 1.5rem);
+        overflow: hidden;
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    }
+
+    .app-main-content .modal .modal-content > form {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: 100%;
+        overflow: hidden;
+        margin: 0;
+    }
+
+    .app-main-content .modal .modal-header {
+        flex-shrink: 0;
+        border-bottom: 1px solid #eceff3;
+    }
+
+    .app-main-content .modal .modal-header.mt-n4 {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .app-main-content .modal .modal-header .bg-gradient-info {
+        border-radius: 0 !important;
+        min-height: 0;
+        padding: 0.85rem 1rem !important;
+        align-items: center;
+    }
+
+    .app-main-content .modal .modal-header .bg-gradient-info .modal-title {
+        padding-left: 0 !important;
+    }
+
+    .app-main-content .modal .modal-header .btn-close {
+        min-width: 36px;
+        min-height: 36px;
+        margin-right: 0 !important;
+        border-radius: 0.65rem;
+        background-color: rgba(255, 255, 255, 0.84);
+        opacity: 1;
+    }
+
+    .app-main-content .modal .modal-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        padding: 1rem;
+    }
+
+    .app-main-content .modal .modal-body .row:not(.g-3) {
+        margin-right: 0;
+        margin-left: 0;
+        row-gap: 0.25rem;
+    }
+
+    .app-main-content .modal .modal-footer {
+        flex-shrink: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        border-top: 1px solid #eceff3;
+        background: #fff;
+    }
+
+    .app-main-content .modal .modal-footer .btn {
+        flex: 1 1 calc(50% - 0.25rem);
+        min-width: 0;
+        min-height: 40px;
+        margin: 0 !important;
+        border-radius: 10px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .app-main-content .modal:not(.cashflow-quick-add-modal) .modal-header:not(.p-0) {
+        padding: 0.85rem 1rem;
+    }
+
+    .app-main-content .modal .modal-header .modal-title {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+
+    .app-main-content .modal .modal-body {
+        padding: 0.85rem 1rem;
+    }
+
+    .app-main-content .modal .modal-footer {
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .app-main-content .modal .modal-body .row.g-3 {
+        --bs-gutter-y: 0.625rem;
+    }
+
+    .app-main-content .modal .modal-body .row.my-3 {
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .app-main-content .modal .modal-body label,
+    .app-main-content .modal .modal-body .form-label {
+        margin-bottom: 0.25rem;
+        color: #344767;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .app-main-content .modal .modal-body .input-group.input-group-outline {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .app-main-content .modal .modal-body .form-control,
+    .app-main-content .modal .modal-body select.form-control,
+    .app-main-content .modal .modal-body .form-select,
+    .app-main-content .modal .modal-body .cashflow-modal-control,
+    .app-main-content .modal .modal-body .cashflow-modal-select,
+    .app-main-content .category-budget-modal .category-budget-input-field {
+        box-sizing: border-box;
+        width: 100%;
+        height: 40px;
+        min-height: 40px;
+        padding: 0.45rem 0.75rem;
+        border: 1px solid #d2d6da !important;
+        border-radius: 10px !important;
+        background-color: #fff !important;
+        color: #344767;
+        font-size: 0.875rem;
+        line-height: 1.35;
+    }
+
+    .app-main-content .modal .modal-body select.form-control,
+    .app-main-content .modal .modal-body .form-select,
+    .app-main-content .modal .modal-body .cashflow-modal-select {
+        padding-right: 2rem;
+    }
+
+    .app-main-content .modal .modal-body textarea.form-control {
+        height: 68px;
+        min-height: 68px;
+        padding: 0.5rem 0.75rem;
+        line-height: 1.4;
+        resize: vertical;
+    }
+
+    .app-main-content .modal .modal-body .form-control:focus,
+    .app-main-content .modal .modal-body select.form-control:focus,
+    .app-main-content .modal .modal-body .form-select:focus,
+    .app-main-content .modal .modal-body .cashflow-modal-control:focus,
+    .app-main-content .modal .modal-body .cashflow-modal-select:focus {
+        border-color: #2688eb !important;
+        box-shadow: 0 0 0 3px rgba(38, 136, 235, 0.14) !important;
+        outline: 0;
+    }
+}
+
 /* Keep the global Quick Add as a bottom sheet after legacy modal overrides. */
 @media (max-width: 767.98px) {
     body .app-main-content .cashflow-quick-add-modal .modal-dialog {
+        width: 100%;
+        max-width: 100%;
         min-height: 100%;
         max-height: 100dvh;
         align-items: flex-end;
@@ -3131,6 +3251,10 @@ table.dataTable thead th.action-col {
     body .app-main-content .cashflow-quick-add-modal .modal-content {
         max-height: min(82dvh, 680px);
         border-radius: 1.25rem 1.25rem 0 0;
+    }
+
+    body .app-main-content .cashflow-quick-add-modal .modal-header {
+        border-bottom: 0;
     }
 }
 
