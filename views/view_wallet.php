@@ -259,7 +259,7 @@ try {
 
 <div class="modal fade" id="modalWallet" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
     aria-labelledby="modalWalletLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content">
             <form action="actions/aksi_wallet.php?act=t" method="post">
                 <?= csrf_input() ?>
@@ -273,48 +273,50 @@ try {
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="id_wallet" id="id_wallet" class="form-control">
-                    <div class="row">
-                        <label class="form-label">Nama Wallet</label>
-                        <div class="input-group input-group-outline">
-                            <input type="text" name="nama_wallet" id="nama_wallet" class="form-control" maxlength="100" required>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Nama Wallet</label>
+                            <div class="input-group input-group-outline">
+                                <input type="text" name="nama_wallet" id="nama_wallet" class="form-control" maxlength="100" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Tipe Wallet</label>
-                        <div class="input-group input-group-outline">
-                            <select class="form-control" name="tipe_wallet" id="tipe_wallet" required>
-                                <option value="">Pilih Tipe</option>
-                                <optgroup label="Tipe Bawaan">
-                                    <?php foreach ($legacyWalletTypes as $legacyKey => $legacyType) { ?>
-                                        <option value="legacy:<?= htmlspecialchars($legacyKey, ENT_QUOTES, 'UTF-8') ?>">
-                                            <?= htmlspecialchars($legacyType['label'], ENT_QUOTES, 'UTF-8') ?>
-                                        </option>
-                                    <?php } ?>
-                                </optgroup>
-                                <?php if (!$walletCardTypeReady) { ?>
-                                    <option value="" disabled>Kartu (jalankan migration tipe Kartu)</option>
-                                <?php } ?>
-                                <?php if (!empty($customWalletTypes)) { ?>
-                                    <optgroup label="Tipe Kustom Saya">
-                                        <?php foreach ($customWalletTypes as $customType) { ?>
-                                            <?php $customTypeIsActive = (int) ($customType['is_active'] ?? 0) === 1; ?>
-                                            <option value="custom:<?= (int) $customType['id_wallet_type'] ?>"
-                                                data-wallet-type-active="<?= $customTypeIsActive ? '1' : '0' ?>"
-                                                <?= $customTypeIsActive ? '' : 'disabled' ?>>
-                                                <?= htmlspecialchars($customType['nama_tipe'], ENT_QUOTES, 'UTF-8') ?><?= $customTypeIsActive ? '' : ' (Nonaktif)' ?>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Tipe Wallet</label>
+                            <div class="input-group input-group-outline">
+                                <select class="form-control" name="tipe_wallet" id="tipe_wallet" required>
+                                    <option value="">Pilih Tipe</option>
+                                    <optgroup label="Tipe Bawaan">
+                                        <?php foreach ($legacyWalletTypes as $legacyKey => $legacyType) { ?>
+                                            <option value="legacy:<?= htmlspecialchars($legacyKey, ENT_QUOTES, 'UTF-8') ?>">
+                                                <?= htmlspecialchars($legacyType['label'], ENT_QUOTES, 'UTF-8') ?>
                                             </option>
                                         <?php } ?>
                                     </optgroup>
-                                <?php } ?>
-                            </select>
+                                    <?php if (!$walletCardTypeReady) { ?>
+                                        <option value="" disabled>Kartu (jalankan migration tipe Kartu)</option>
+                                    <?php } ?>
+                                    <?php if (!empty($customWalletTypes)) { ?>
+                                        <optgroup label="Tipe Kustom Saya">
+                                            <?php foreach ($customWalletTypes as $customType) { ?>
+                                                <?php $customTypeIsActive = (int) ($customType['is_active'] ?? 0) === 1; ?>
+                                                <option value="custom:<?= (int) $customType['id_wallet_type'] ?>"
+                                                    data-wallet-type-active="<?= $customTypeIsActive ? '1' : '0' ?>"
+                                                    <?= $customTypeIsActive ? '' : 'disabled' ?>>
+                                                    <?= htmlspecialchars($customType['nama_tipe'], ENT_QUOTES, 'UTF-8') ?><?= $customTypeIsActive ? '' : ' (Nonaktif)' ?>
+                                                </option>
+                                            <?php } ?>
+                                        </optgroup>
+                                    <?php } ?>
+                                </select>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Saldo Awal</label>
-                        <div class="input-group input-group-outline">
-                            <input type="text" name="saldo_awal" id="saldo_awal" class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" placeholder="0">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Saldo Awal</label>
+                            <div class="input-group input-group-outline">
+                                <input type="text" name="saldo_awal" id="saldo_awal" class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" placeholder="0">
+                            </div>
+                            <small id="walletSaldoAwalLockMessage" class="text-secondary d-none mt-1">Saldo awal dikunci karena wallet sudah memiliki histori transaksi.</small>
                         </div>
-                        <small id="walletSaldoAwalLockMessage" class="text-secondary d-none mt-1">Saldo awal dikunci karena wallet sudah memiliki histori transaksi.</small>
                     </div>
                 </div>
                 <div class="modal-footer">

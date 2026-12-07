@@ -5,15 +5,12 @@ include __DIR__ . "/../includes/koneksi.php";
 include __DIR__ . "/../includes/sweetalert_helper.php";
 include __DIR__ . "/../includes/nominal_helper.php";
 include __DIR__ . "/../includes/csrf_helper.php";
+include_once __DIR__ . "/../includes/auth_helper.php";
 include_once __DIR__ . "/../includes/activity_log_helper.php";
 include_once __DIR__ . "/../includes/wallet_balance_helper.php";
 include_once __DIR__ . "/../includes/default_categories.php";
 $act = $_GET['act'] ?? '';
-$user = (int) ($_SESSION['id_user'] ?? 0);
-
-if (!$user) {
-	show_sweetalert_and_redirect('Login diperlukan', 'Silakan login terlebih dahulu.', 'warning', 'login.php');
-}
+$user = cashflow_require_active_session_user($con, 'login.php');
 
 if (strtolower((string) ($_SESSION['role'] ?? '')) === 'admin') {
     show_sweetalert_and_redirect('Akses dibatasi', 'Admin tidak dapat mengelola data piutang.', 'warning', 'main.php?module=home');

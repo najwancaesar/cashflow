@@ -146,9 +146,9 @@ mysqli_stmt_close($budgetHistoryStmt);
                         </p>
                     </div>
                     <div class="cashflow-toolbar-panel category-budget-toolbar-panel mt-3">
-                        <form method="get" action="main.php" class="row g-3 align-items-end category-budget-filter cashflow-toolbar-row">
+                        <form method="get" action="main.php" class="row g-3 align-items-end category-budget-filter cashflow-toolbar-row w-100">
                             <input type="hidden" name="module" value="kategori">
-                            <div class="col-md-4 col-sm-6 cashflow-filter-field">
+                            <div class="col-12 col-sm-6 col-md-4 cashflow-filter-field">
                                 <label for="filterBudgetBulan" class="cashflow-filter-label">Bulan Budget</label>
                                 <div class="cashflow-control-wrap cashflow-select-wrap">
                                     <select id="filterBudgetBulan" name="bulan" class="cashflow-form-control cashflow-select-control">
@@ -160,12 +160,12 @@ mysqli_stmt_close($budgetHistoryStmt);
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-3 col-sm-6 cashflow-filter-field">
+                            <div class="col-12 col-sm-6 col-md-3 cashflow-filter-field">
                                 <label for="filterBudgetTahun" class="cashflow-filter-label">Tahun</label>
                                 <input id="filterBudgetTahun" type="number" name="tahun" class="cashflow-form-control"
                                     min="2000" max="2100" value="<?= (int) $budgetTahun ?>">
                             </div>
-                            <div class="col-md-5 d-flex flex-wrap gap-2 cashflow-filter-actions">
+                            <div class="col-12 col-md-5 d-flex flex-wrap gap-2 cashflow-filter-actions">
                                 <button type="submit" class="btn btn-info mb-0 flex-grow-1">Tampilkan</button>
                                 <a href="main.php?module=kategori" class="btn btn-outline-secondary mb-0 flex-grow-1">Bulan Berjalan</a>
                             </div>
@@ -252,70 +252,6 @@ mysqli_stmt_close($budgetHistoryStmt);
                                                         <span class="text-xs text-secondary">Histori hanya baca</span>
                                                     <?php } ?>
                                                 </div>
-
-                                                <?php if ($isPeriodeBudgetBerjalan) { ?>
-                                                <div class="modal fade category-budget-modal" id="<?= htmlspecialchars($budgetModalId, ENT_QUOTES, 'UTF-8') ?>" tabindex="-1"
-                                                    aria-labelledby="<?= htmlspecialchars($budgetModalId, ENT_QUOTES, 'UTF-8') ?>Label" aria-hidden="true">
-                                                    <div class="modal-dialog modal-dialog-centered modal-sm">
-                                                        <div class="modal-content">
-                                                            <form action="actions/aksi_budget.php" method="post" class="budget-category-form category-budget-form">
-                                                                <?= csrf_input() ?>
-                                                                <input type="hidden" name="id_kategori" value="<?= (int) $row['id_kategori'] ?>">
-                                                                <input type="hidden" name="bulan" value="<?= (int) $budgetBulan ?>">
-                                                                <input type="hidden" name="tahun" value="<?= (int) $budgetTahun ?>">
-
-                                                                <div class="modal-header category-budget-modal-header">
-                                                                    <div>
-                                                                        <h6 class="modal-title mb-1" id="<?= htmlspecialchars($budgetModalId, ENT_QUOTES, 'UTF-8') ?>Label">Atur Budget Bulan Ini</h6>
-                                                                        <p class="text-xs text-secondary mb-0"><?= $namaKategoriEsc ?> &bull; <?= htmlspecialchars($periodeBudgetLabel, ENT_QUOTES, 'UTF-8') ?></p>
-                                                                    </div>
-                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                                </div>
-
-                                                                <div class="modal-body category-budget-modal-body">
-                                                                    <div class="category-budget-modal-status">
-                                                                        <span class="badge badge-sm <?= htmlspecialchars($budgetStatus['badge_class'], ENT_QUOTES, 'UTF-8') ?>">
-                                                                            <?= htmlspecialchars($budgetStatus['label']) ?>
-                                                                        </span>
-                                                                    </div>
-                                                                    <p class="text-xs text-secondary mb-2">
-                                                                        Terpakai
-                                                                        <strong class="text-dark"><?= cashflow_format_rupiah($totalTerpakai) ?></strong>
-                                                                        dari
-                                                                        <strong class="text-dark"><?= cashflow_format_rupiah($budgetNominal) ?></strong>
-                                                                    </p>
-                                                                    <div class="progress budget-category-progress category-budget-progress mb-2">
-                                                                        <div class="progress-bar <?= htmlspecialchars($budgetStatus['progress_class'], ENT_QUOTES, 'UTF-8') ?>"
-                                                                            role="progressbar"
-                                                                            style="width: <?= htmlspecialchars((string) $budgetStatus['width'], ENT_QUOTES, 'UTF-8') ?>%;"
-                                                                            aria-valuenow="<?= htmlspecialchars((string) round($budgetStatus['width'], 2), ENT_QUOTES, 'UTF-8') ?>"
-                                                                            aria-valuemin="0"
-                                                                            aria-valuemax="100"></div>
-                                                                    </div>
-                                                                    <div class="category-budget-meta mb-3">
-                                                                        <span><?= number_format((float) $budgetStatus['percentage'], 1) ?>% terpakai</span>
-                                                                        <span>Sisa <?= cashflow_format_rupiah($sisaBudget) ?></span>
-                                                                    </div>
-                                                                    <label class="form-label">Nominal Budget</label>
-                                                                    <div class="input-group input-group-outline budget-category-input category-budget-control">
-                                                                        <input type="text"
-                                                                            name="nominal_budget"
-                                                                            class="form-control js-budget-nominal category-budget-input-field"
-                                                                            inputmode="numeric"
-                                                                            placeholder="0"
-                                                                            value="<?= $budgetNominal > 0 ? htmlspecialchars(number_format($budgetNominal, 0, ',', '.'), ENT_QUOTES, 'UTF-8') : '' ?>">
-                                                                    </div>
-                                                                </div>
-
-                                                                <div class="modal-footer category-budget-modal-footer">
-                                                                    <button type="button" class="btn btn-secondary mb-0" data-bs-dismiss="modal">Batal</button>
-                                                                    <button type="submit" class="btn btn-info mb-0 category-budget-submit">Simpan Budget</button>
-                                                                </div>
-                                                            </form>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <?php } ?>
                                             <?php } else { ?>
                                                 <p class="text-xs text-secondary mb-0">Tidak berlaku untuk pemasukan</p>
                                             <?php } ?>
@@ -376,8 +312,8 @@ mysqli_stmt_close($budgetHistoryStmt);
                             <p class="text-sm text-secondary mb-0">Belum ada histori budget kategori.</p>
                         </div>
                     <?php } else { ?>
-                        <div class="table-responsive p-4 mx-2" role="region" aria-label="Histori budget kategori" tabindex="0">
-                            <table class="table align-items-center mb-0" id="datatableBudgetHistory">
+                        <div class="table-responsive cashflow-table-scroll p-4 mx-2" role="region" aria-label="Histori budget kategori" tabindex="0">
+                            <table class="table align-items-center mb-0 cashflow-table-md" id="datatableBudgetHistory" data-skip-responsive="true">
                                 <thead>
                                     <tr>
                                         <th>Kategori</th>
@@ -405,7 +341,7 @@ mysqli_stmt_close($budgetHistoryStmt);
                                             <td data-order="<?= htmlspecialchars((string) $historyBudget, ENT_QUOTES, 'UTF-8') ?>"><p class="text-xs font-weight-bold mb-0 text-nowrap"><?= cashflow_format_rupiah($historyBudget) ?></p></td>
                                             <td data-order="<?= htmlspecialchars((string) $historyUsed, ENT_QUOTES, 'UTF-8') ?>"><p class="text-xs text-secondary mb-0 text-nowrap"><?= cashflow_format_rupiah($historyUsed) ?></p></td>
                                             <td data-order="<?= htmlspecialchars((string) $historyRemaining, ENT_QUOTES, 'UTF-8') ?>"><p class="text-xs <?= $historyRemaining < 0 ? 'text-danger' : 'text-secondary' ?> mb-0 text-nowrap"><?= cashflow_format_rupiah($historyRemaining) ?></p></td>
-                                            <td data-order="<?= htmlspecialchars((string) $historyStatus['percentage'], ENT_QUOTES, 'UTF-8') ?>" style="min-width: 150px;">
+                                            <td data-order="<?= htmlspecialchars((string) $historyStatus['percentage'], ENT_QUOTES, 'UTF-8') ?>">
                                                 <div class="progress budget-category-progress mb-1">
                                                     <div class="progress-bar <?= htmlspecialchars($historyStatus['progress_class'], ENT_QUOTES, 'UTF-8') ?>"
                                                         role="progressbar"
@@ -430,7 +366,7 @@ mysqli_stmt_close($budgetHistoryStmt);
 
 <div class="modal fade" id="modalTambah" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
     aria-labelledby="staticBackdropLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content">
             <form action="actions/aksi_kategori.php?act=t" method="post">
                 <?= csrf_input() ?>
@@ -444,20 +380,22 @@ mysqli_stmt_close($budgetHistoryStmt);
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="id_kategori" id="id_kategori" class="form-control">
-                    <div class="row">
-                        <label class="form-label">Nama Kategori</label>
-                        <div class="input-group input-group-outline">
-                            <input type="text" name="nama_kategori" id="nama_kategori" class="form-control" maxlength="100" required>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Nama Kategori</label>
+                            <div class="input-group input-group-outline">
+                                <input type="text" name="nama_kategori" id="nama_kategori" class="form-control" maxlength="100" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Tipe Kategori</label>
-                        <div class="input-group input-group-outline">
-                            <select class="form-control" name="tipe_kategori" id="tipe_kategori" required>
-                                <option value="">Pilih Tipe</option>
-                                <option value="pemasukan">Pemasukan</option>
-                                <option value="pengeluaran">Pengeluaran</option>
-                            </select>
+                        <div class="col-12">
+                            <label class="form-label">Tipe Kategori</label>
+                            <div class="input-group input-group-outline">
+                                <select class="form-control" name="tipe_kategori" id="tipe_kategori" required>
+                                    <option value="">Pilih Tipe</option>
+                                    <option value="pemasukan">Pemasukan</option>
+                                    <option value="pengeluaran">Pengeluaran</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -469,6 +407,82 @@ mysqli_stmt_close($budgetHistoryStmt);
         </div>
     </div>
 </div>
+
+<?php if ($isPeriodeBudgetBerjalan) { ?>
+    <?php foreach ($kategoriRows as $row) { ?>
+        <?php if (($row['tipe_kategori'] ?? '') !== 'pengeluaran') {
+            continue;
+        }
+        $budgetNominal = (float) ($row['nominal_budget'] ?? 0);
+        $totalTerpakai = (float) ($row['total_pengeluaran_bulan'] ?? 0);
+        $sisaBudget = $budgetNominal - $totalTerpakai;
+        $budgetStatus = cashflow_budget_status($budgetNominal, $totalTerpakai);
+        $budgetModalId = 'modalBudgetKategori' . (int) $row['id_kategori'];
+        $namaKategoriEsc = htmlspecialchars($row['nama_kategori'], ENT_QUOTES, 'UTF-8');
+        ?>
+        <div class="modal fade category-budget-modal" id="<?= htmlspecialchars($budgetModalId, ENT_QUOTES, 'UTF-8') ?>" tabindex="-1"
+            aria-labelledby="<?= htmlspecialchars($budgetModalId, ENT_QUOTES, 'UTF-8') ?>Label" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-md">
+                <div class="modal-content">
+                    <form action="actions/aksi_budget.php" method="post" class="budget-category-form category-budget-form">
+                        <?= csrf_input() ?>
+                        <input type="hidden" name="id_kategori" value="<?= (int) $row['id_kategori'] ?>">
+                        <input type="hidden" name="bulan" value="<?= (int) $budgetBulan ?>">
+                        <input type="hidden" name="tahun" value="<?= (int) $budgetTahun ?>">
+
+                        <div class="modal-header category-budget-modal-header">
+                            <div>
+                                <h6 class="modal-title mb-1" id="<?= htmlspecialchars($budgetModalId, ENT_QUOTES, 'UTF-8') ?>Label">Atur Budget Bulan Ini</h6>
+                                <p class="text-xs text-secondary mb-0"><?= $namaKategoriEsc ?> &bull; <?= htmlspecialchars($periodeBudgetLabel, ENT_QUOTES, 'UTF-8') ?></p>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body category-budget-modal-body">
+                            <div class="category-budget-modal-status">
+                                <span class="badge badge-sm <?= htmlspecialchars($budgetStatus['badge_class'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars($budgetStatus['label']) ?>
+                                </span>
+                            </div>
+                            <p class="text-xs text-secondary mb-2">
+                                Terpakai
+                                <strong class="text-dark"><?= cashflow_format_rupiah($totalTerpakai) ?></strong>
+                                dari
+                                <strong class="text-dark"><?= cashflow_format_rupiah($budgetNominal) ?></strong>
+                            </p>
+                            <div class="progress budget-category-progress category-budget-progress mb-2">
+                                <div class="progress-bar <?= htmlspecialchars($budgetStatus['progress_class'], ENT_QUOTES, 'UTF-8') ?>"
+                                    role="progressbar"
+                                    style="width: <?= htmlspecialchars((string) $budgetStatus['width'], ENT_QUOTES, 'UTF-8') ?>%;"
+                                    aria-valuenow="<?= htmlspecialchars((string) round($budgetStatus['width'], 2), ENT_QUOTES, 'UTF-8') ?>"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"></div>
+                            </div>
+                            <div class="category-budget-meta mb-3">
+                                <span><?= number_format((float) $budgetStatus['percentage'], 1) ?>% terpakai</span>
+                                <span>Sisa <?= cashflow_format_rupiah($sisaBudget) ?></span>
+                            </div>
+                            <label class="form-label">Nominal Budget</label>
+                            <div class="input-group input-group-outline budget-category-input category-budget-control">
+                                <input type="text"
+                                    name="nominal_budget"
+                                    class="form-control js-budget-nominal category-budget-input-field"
+                                    inputmode="numeric"
+                                    placeholder="0"
+                                    value="<?= $budgetNominal > 0 ? htmlspecialchars(number_format($budgetNominal, 0, ',', '.'), ENT_QUOTES, 'UTF-8') : '' ?>">
+                            </div>
+                        </div>
+
+                        <div class="modal-footer category-budget-modal-footer">
+                            <button type="button" class="btn btn-secondary mb-0" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-info mb-0 category-budget-submit">Simpan Budget</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <?php } ?>
+<?php } ?>
 
 <script>
     $(document).ready(function() {

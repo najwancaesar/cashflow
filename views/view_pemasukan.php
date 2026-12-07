@@ -278,10 +278,6 @@ $renderMobilePemasukanCard = function (array $row) use ($defaultWalletName, $def
 ?>
 
 <div class="container-fluid py-4">
-    <div class="row justify-content-end">
-        <div class="col-6">
-        </div>
-    </div>
     <div class="row">
         <div class="col-12">
 
@@ -301,7 +297,7 @@ $renderMobilePemasukanCard = function (array $row) use ($defaultWalletName, $def
                             </button>
                         </div>
                         <div class="table-responsive cashflow-table-scroll p-4 mx-2">
-                            <table class="table align-items-center mb-0 transaction-table" id="datatablePemasukanDesktop" data-skip-responsive="true">
+                            <table class="table align-items-center mb-0 transaction-table cashflow-table-md" id="datatablePemasukanDesktop" data-skip-responsive="true">
                                 <thead>
                                     <tr>
                                         <th>Tanggal</th>
@@ -327,8 +323,8 @@ $renderMobilePemasukanCard = function (array $row) use ($defaultWalletName, $def
                             <?php if (!empty($transaksiRows)) { ?>
                                 <div class="cashflow-toolbar-group cashflow-toolbar-data">
                                     <div class="w-100">
-                                        <label class="form-label fw-bold text-sm mb-2" for="mobilePemasukanSearch">Search:</label>
-                                        <input type="search" class="form-control mobile-transaction-search" id="mobilePemasukanSearch" data-target="#mobilePemasukanList" placeholder="Ketik untuk mencari data...">
+                                        <label class="form-label cashflow-mobile-search-label" for="mobilePemasukanSearch">Search:</label>
+                                        <input type="search" class="form-control mobile-transaction-search" id="mobilePemasukanSearch" data-target="#mobilePemasukanList" placeholder="Ketik untuk mencari data..." autocomplete="off">
                                     </div>
                                 </div>
                             <?php } ?>
@@ -339,7 +335,7 @@ $renderMobilePemasukanCard = function (array $row) use ($defaultWalletName, $def
                                 </button>
                             </div>
                         </div>
-                        <div class="mobile-transaction-list px-4 mx-2" id="mobilePemasukanList">
+                        <div class="mobile-transaction-list px-3 px-sm-4" id="mobilePemasukanList">
                             <?php if (empty($transaksiRows)) { ?>
                                 <div class="cashflow-empty-state">
                                     <i class="fa fa-arrow-circle-down" aria-hidden="true"></i>
@@ -361,7 +357,7 @@ $renderMobilePemasukanCard = function (array $row) use ($defaultWalletName, $def
 
 <div class="modal fade" id="modalTambah" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
     aria-labelledby="staticBackdropLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content">
             <form action="actions/aksi_pemasukan.php?act=t" method="post">
                 <?= csrf_input() ?>
@@ -374,65 +370,68 @@ $renderMobilePemasukanCard = function (array $row) use ($defaultWalletName, $def
                     </div>
                 </div>
                 <div class="modal-body">
-                    <div class="row">
-                        <label class="form-label">Tanggal</label>
-                        <div class="input-group input-group-outline">
-                            <input type="date" name="tanggal" id="tanggal" class="form-control" required>
-                            <input type="hidden" value="<?= (int) $_SESSION['id_user'] ?>" name="user">
-                            <input type="hidden" name="id_pemasukan" id="id_pemasukan" class="form-control">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Tanggal</label>
+                            <div class="input-group input-group-outline">
+                                <input type="date" name="tanggal" id="tanggal" class="form-control" required>
+                                <input type="hidden" value="<?= (int) $_SESSION['id_user'] ?>" name="user">
+                                <input type="hidden" name="id_pemasukan" id="id_pemasukan" class="form-control">
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label>Catatan</label>
-                        <div class="input-group input-group-outline">
-                            <textarea name="catatan" id="catatan" class="form-control" cols="10" rows="3"></textarea>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Status</label>
+                            <div class="input-group input-group-outline">
+                                <select class="form-control" name="status" id="status" required>
+                                    <option value="">Pilih Status</option>
+                                    <option value="selesai">Selesai</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label>Kategori</label>
-                        <div class="input-group input-group-outline">
-                            <select class="form-control" name="id_kategori" id="id_kategori">
-                                <option value="">Belum dikategorikan</option>
-                                <?php foreach ($kategoriPemasukan as $kategori) { ?>
-                                    <option value="<?= (int) $kategori['id_kategori'] ?>">
-                                        <?= htmlspecialchars($kategori['nama_kategori']) ?>
-                                    </option>
-                                <?php } ?>
-                            </select>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Kategori</label>
+                            <div class="input-group input-group-outline">
+                                <select class="form-control" name="id_kategori" id="id_kategori">
+                                    <option value="">Belum dikategorikan</option>
+                                    <?php foreach ($kategoriPemasukan as $kategori) { ?>
+                                        <option value="<?= (int) $kategori['id_kategori'] ?>">
+                                            <?= htmlspecialchars($kategori['nama_kategori']) ?>
+                                        </option>
+                                    <?php } ?>
+                                </select>
+                            </div>
+                            <?php if (empty($kategoriPemasukan)) { ?>
+                                <small class="text-secondary d-block mt-1">Belum ada kategori pemasukan. Tambahkan lewat menu Kategori.</small>
+                            <?php } ?>
                         </div>
-                        <?php if (empty($kategoriPemasukan)) { ?>
-                            <small class="text-secondary px-2 mt-1">Belum ada kategori pemasukan. Tambahkan lewat menu Kategori.</small>
-                        <?php } ?>
-                    </div>
-                    <div class="row my-3">
-                        <label>Wallet Tujuan</label>
-                        <div class="input-group input-group-outline">
-                            <select class="form-control" name="id_wallet" id="id_wallet" required>
-                                <option value="">Pilih Wallet</option>
-                                <?php foreach ($walletAktif as $wallet) { ?>
-                                    <option value="<?= (int) $wallet['id_wallet'] ?>" <?= (int) $wallet['id_wallet'] === (int) $defaultWalletId ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($wallet['nama_wallet'], ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars(cashflow_wallet_type_text(cashflow_wallet_type_meta_from_row($wallet, $walletCustomTypeMap)), ENT_QUOTES, 'UTF-8') ?>
-                                    </option>
-                                <?php } ?>
-                            </select>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Wallet Tujuan</label>
+                            <div class="input-group input-group-outline">
+                                <select class="form-control" name="id_wallet" id="id_wallet" required>
+                                    <option value="">Pilih Wallet</option>
+                                    <?php foreach ($walletAktif as $wallet) { ?>
+                                        <option value="<?= (int) $wallet['id_wallet'] ?>" <?= (int) $wallet['id_wallet'] === (int) $defaultWalletId ? 'selected' : '' ?>>
+                                            <?= htmlspecialchars($wallet['nama_wallet'], ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars(cashflow_wallet_type_text(cashflow_wallet_type_meta_from_row($wallet, $walletCustomTypeMap)), ENT_QUOTES, 'UTF-8') ?>
+                                        </option>
+                                    <?php } ?>
+                                </select>
+                            </div>
+                            <?php if (empty($walletAktif)) { ?>
+                                <small class="text-secondary d-block mt-1">Belum ada wallet aktif. Tambahkan atau aktifkan wallet terlebih dahulu lewat menu Wallet.</small>
+                            <?php } ?>
                         </div>
-                        <?php if (empty($walletAktif)) { ?>
-                            <small class="text-secondary px-2 mt-1">Belum ada wallet aktif. Tambahkan atau aktifkan wallet terlebih dahulu lewat menu Wallet.</small>
-                        <?php } ?>
-                    </div>
-                    <div class="row my-3">
-                        <label>Jumlah Pemasukan</label>
-                        <div class="input-group input-group-outline">
-                            <input type="text" name="jumlah" id="jumlah" required class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 1.000.000">
+                        <div class="col-12">
+                            <label class="form-label">Jumlah Pemasukan</label>
+                            <div class="input-group input-group-outline">
+                                <input type="text" name="jumlah" id="jumlah" required class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 1.000.000">
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <div class="input-group input-group-outline">
-                            <select class="form-control" name="status" id="status" required>
-                                <option value="">Pilih Status</option>
-                                <option value="selesai">Selesai</option>
-                                <option value="pending">Pending</option>
-                            </select>
+                        <div class="col-12">
+                            <label class="form-label">Catatan</label>
+                            <div class="input-group input-group-outline">
+                                <textarea name="catatan" id="catatan" class="form-control" cols="10" rows="3"></textarea>
+                            </div>
                         </div>
                     </div>
                 </div>

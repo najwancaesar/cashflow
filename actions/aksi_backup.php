@@ -6,6 +6,7 @@ cashflow_start_session();
 include __DIR__ . "/../includes/koneksi.php";
 include __DIR__ . "/../includes/sweetalert_helper.php";
 include_once __DIR__ . "/../includes/csrf_helper.php";
+include_once __DIR__ . "/../includes/auth_helper.php";
 include_once __DIR__ . "/../includes/activity_log_helper.php";
 
 function backup_redirect()
@@ -329,9 +330,7 @@ function render_table_backup_sql_from_data($con, $data)
     return $sql . "\n";
 }
 
-if (!isset($_SESSION['id_user'])) {
-    fail_backup('Silakan login terlebih dahulu.');
-}
+cashflow_require_active_session_user($con, 'login.php');
 
 if (strtolower((string) ($_SESSION['role'] ?? '')) !== 'admin') {
     fail_backup('Akses backup hanya tersedia untuk admin.');

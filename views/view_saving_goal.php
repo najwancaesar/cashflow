@@ -93,8 +93,8 @@ function render_saving_goal_table($tableId, $goalRows, $mutasiByGoal, $emptyMess
                             <?= cashflow_format_rupiah($saldoTerkumpul) ?> dari <?= cashflow_format_rupiah($targetNominal) ?>
                         </p>
                     </td>
-                    <td data-order="<?= htmlspecialchars((string) $progressRaw, ENT_QUOTES, 'UTF-8') ?>" style="min-width: 180px;">
-                        <div class="d-flex align-items-center">
+                    <td class="cashflow-goal-progress-cell" data-order="<?= htmlspecialchars((string) $progressRaw, ENT_QUOTES, 'UTF-8') ?>">
+                        <div class="d-flex align-items-center w-100 cashflow-goal-progress-wrap">
                             <span class="text-xs font-weight-bold me-2"><?= number_format($progressRaw, 1) ?>%</span>
                             <div class="progress w-100">
                                 <div class="progress-bar bg-gradient-info" role="progressbar"
@@ -238,8 +238,12 @@ function render_saving_goal_table($tableId, $goalRows, $mutasiByGoal, $emptyMess
             <?php } ?>
         </tbody>
     </table>
+<?php
+}
 
-    <?php foreach ($goalRows as $row) { ?>
+function render_saving_goal_modals($goalRows, $mutasiByGoal)
+{
+    foreach ($goalRows as $row) { ?>
         <?php
         $goalId = (int) $row['id_goal'];
         $goalMutasi = $mutasiByGoal[$goalId] ?? [];
@@ -256,7 +260,7 @@ function render_saving_goal_table($tableId, $goalRows, $mutasiByGoal, $emptyMess
                             <p class="text-sm text-secondary mb-0">Belum ada riwayat mutasi untuk celengan ini.</p>
                         <?php } else { ?>
                             <div class="table-responsive cashflow-table-scroll">
-                                <table class="table align-items-center mb-0">
+                                <table class="table align-items-center mb-0 cashflow-table-md" data-skip-responsive="true">
                                     <thead>
                                         <tr>
                                             <th>Tanggal</th>
@@ -419,8 +423,8 @@ $totalProgressAktif = $totalTargetAktif > 0 ? min(100, ($totalSaldoAktif / $tota
 ?>
 
 <div class="container-fluid py-4">
-    <div class="row">
-        <div class="col-xl-4 col-sm-6 mb-xl-0 mb-4">
+    <div class="cf-kpi-grid cf-kpi-grid--3">
+        <div>
             <div class="card dashboard-stat-card">
                 <div class="card-header p-3 pt-2">
                     <div class="icon icon-lg icon-shape bg-gradient-info shadow-info text-center border-radius-xl mt-n4 position-absolute">
@@ -435,7 +439,7 @@ $totalProgressAktif = $totalTargetAktif > 0 ? min(100, ($totalSaldoAktif / $tota
                 <div class="card-footer p-3"></div>
             </div>
         </div>
-        <div class="col-xl-4 col-sm-6 mb-xl-0 mb-4">
+        <div>
             <div class="card dashboard-stat-card">
                 <div class="card-header p-3 pt-2">
                     <div class="icon icon-lg icon-shape bg-gradient-success shadow-success text-center border-radius-xl mt-n4 position-absolute">
@@ -450,7 +454,7 @@ $totalProgressAktif = $totalTargetAktif > 0 ? min(100, ($totalSaldoAktif / $tota
                 <div class="card-footer p-3"></div>
             </div>
         </div>
-        <div class="col-xl-4 col-sm-12">
+        <div>
             <div class="card dashboard-stat-card">
                 <div class="card-header p-3 pt-2">
                     <div class="icon icon-lg icon-shape bg-gradient-warning shadow-warning text-center border-radius-xl mt-n4 position-absolute">
@@ -525,9 +529,11 @@ $totalProgressAktif = $totalTargetAktif > 0 ? min(100, ($totalSaldoAktif / $tota
     <?php } ?>
 </div>
 
+<?php render_saving_goal_modals($goalRows, $mutasiByGoal); ?>
+
 <div class="modal fade" id="modalSavingGoal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content">
             <form action="actions/aksi_saving_goal.php?act=goal" method="post">
                 <?= csrf_input() ?>
@@ -539,32 +545,34 @@ $totalProgressAktif = $totalTargetAktif > 0 ? min(100, ($totalSaldoAktif / $tota
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="id_goal" id="id_goal" class="form-control">
-                    <div class="row">
-                        <label class="form-label">Nama Celengan</label>
-                        <div class="input-group input-group-outline">
-                            <input type="text" name="nama_goal" id="nama_goal" class="form-control" maxlength="150" required>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Nama Celengan</label>
+                            <div class="input-group input-group-outline">
+                                <input type="text" name="nama_goal" id="nama_goal" class="form-control" maxlength="150" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Target Nominal</label>
-                        <div class="input-group input-group-outline">
-                            <input type="text" name="target_nominal" id="target_nominal" class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 5.000.000" required>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Target Nominal</label>
+                            <div class="input-group input-group-outline">
+                                <input type="text" name="target_nominal" id="target_nominal" class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 5.000.000" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Target Tanggal</label>
-                        <div class="input-group input-group-outline">
-                            <input type="date" name="target_tanggal" id="target_tanggal" class="form-control">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Target Tanggal</label>
+                            <div class="input-group input-group-outline">
+                                <input type="date" name="target_tanggal" id="target_tanggal" class="form-control">
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Status</label>
-                        <div class="input-group input-group-outline">
-                            <select class="form-control" name="status" id="status_goal">
-                                <option value="aktif">Aktif</option>
-                                <option value="selesai">Selesai</option>
-                                <option value="arsip">Arsip</option>
-                            </select>
+                        <div class="col-12">
+                            <label class="form-label">Status</label>
+                            <div class="input-group input-group-outline">
+                                <select class="form-control" name="status" id="status_goal">
+                                    <option value="aktif">Aktif</option>
+                                    <option value="selesai">Selesai</option>
+                                    <option value="arsip">Arsip</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -579,7 +587,7 @@ $totalProgressAktif = $totalTargetAktif > 0 ? min(100, ($totalSaldoAktif / $tota
 
 <div class="modal fade" id="modalSetorSavingGoal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content">
             <form action="actions/aksi_saving_goal.php?act=setor" method="post">
                 <?= csrf_input() ?>
@@ -589,36 +597,38 @@ $totalProgressAktif = $totalTargetAktif > 0 ? min(100, ($totalSaldoAktif / $tota
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="id_goal" id="setor_id_goal">
-                    <p class="text-sm text-secondary" id="setor_goal_name"></p>
-                    <div class="row">
-                        <label class="form-label">Tanggal</label>
-                        <div class="input-group input-group-outline">
-                            <input type="date" name="tanggal" id="setor_tanggal" class="form-control" value="<?= htmlspecialchars($tanggalHariIni, ENT_QUOTES, 'UTF-8') ?>" required>
+                    <p class="text-sm text-secondary mb-3" id="setor_goal_name"></p>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Tanggal</label>
+                            <div class="input-group input-group-outline">
+                                <input type="date" name="tanggal" id="setor_tanggal" class="form-control" value="<?= htmlspecialchars($tanggalHariIni, ENT_QUOTES, 'UTF-8') ?>" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Wallet Sumber</label>
-                        <div class="input-group input-group-outline">
-                            <select name="id_wallet" id="setor_id_wallet" class="form-control" required <?= !$hasWalletAktif ? 'disabled' : '' ?>>
-                                <option value="">Pilih Wallet Sumber</option>
-                                <?php foreach ($walletAktif as $wallet) { ?>
-                                    <option value="<?= (int) $wallet['id_wallet'] ?>" <?= (int) $wallet['id_wallet'] === $defaultWalletId ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($wallet['nama_wallet'], ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars(cashflow_wallet_type_text(cashflow_wallet_type_meta_from_row($wallet, $walletCustomTypeMap)), ENT_QUOTES, 'UTF-8') ?>
-                                    </option>
-                                <?php } ?>
-                            </select>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Jumlah Setor</label>
+                            <div class="input-group input-group-outline">
+                                <input type="text" name="jumlah" id="setor_jumlah" class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Jumlah Setor</label>
-                        <div class="input-group input-group-outline">
-                            <input type="text" name="jumlah" id="setor_jumlah" class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" required>
+                        <div class="col-12">
+                            <label class="form-label">Wallet Sumber</label>
+                            <div class="input-group input-group-outline">
+                                <select name="id_wallet" id="setor_id_wallet" class="form-control" required <?= !$hasWalletAktif ? 'disabled' : '' ?>>
+                                    <option value="">Pilih Wallet Sumber</option>
+                                    <?php foreach ($walletAktif as $wallet) { ?>
+                                        <option value="<?= (int) $wallet['id_wallet'] ?>" <?= (int) $wallet['id_wallet'] === $defaultWalletId ? 'selected' : '' ?>>
+                                            <?= htmlspecialchars($wallet['nama_wallet'], ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars(cashflow_wallet_type_text(cashflow_wallet_type_meta_from_row($wallet, $walletCustomTypeMap)), ENT_QUOTES, 'UTF-8') ?>
+                                        </option>
+                                    <?php } ?>
+                                </select>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Catatan</label>
-                        <div class="input-group input-group-outline">
-                            <textarea name="catatan" id="setor_catatan" class="form-control" rows="3"></textarea>
+                        <div class="col-12">
+                            <label class="form-label">Catatan</label>
+                            <div class="input-group input-group-outline">
+                                <textarea name="catatan" id="setor_catatan" class="form-control" rows="3"></textarea>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -633,7 +643,7 @@ $totalProgressAktif = $totalTargetAktif > 0 ? min(100, ($totalSaldoAktif / $tota
 
 <div class="modal fade" id="modalTarikSavingGoal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content">
             <form action="actions/aksi_saving_goal.php?act=tarik" method="post">
                 <?= csrf_input() ?>
@@ -644,36 +654,38 @@ $totalProgressAktif = $totalTargetAktif > 0 ? min(100, ($totalSaldoAktif / $tota
                 <div class="modal-body">
                     <input type="hidden" name="id_goal" id="tarik_id_goal">
                     <p class="text-sm text-secondary mb-1" id="tarik_goal_name"></p>
-                    <p class="text-xs text-secondary" id="tarik_goal_saldo"></p>
-                    <div class="row">
-                        <label class="form-label">Tanggal</label>
-                        <div class="input-group input-group-outline">
-                            <input type="date" name="tanggal" id="tarik_tanggal" class="form-control" value="<?= htmlspecialchars($tanggalHariIni, ENT_QUOTES, 'UTF-8') ?>" required>
+                    <p class="text-xs text-secondary mb-3" id="tarik_goal_saldo"></p>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Tanggal</label>
+                            <div class="input-group input-group-outline">
+                                <input type="date" name="tanggal" id="tarik_tanggal" class="form-control" value="<?= htmlspecialchars($tanggalHariIni, ENT_QUOTES, 'UTF-8') ?>" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Wallet Tujuan</label>
-                        <div class="input-group input-group-outline">
-                            <select name="id_wallet" id="tarik_id_wallet" class="form-control" required <?= !$hasWalletAktif ? 'disabled' : '' ?>>
-                                <option value="">Pilih Wallet Tujuan</option>
-                                <?php foreach ($walletAktif as $wallet) { ?>
-                                    <option value="<?= (int) $wallet['id_wallet'] ?>" <?= (int) $wallet['id_wallet'] === $defaultWalletId ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($wallet['nama_wallet'], ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars(cashflow_wallet_type_text(cashflow_wallet_type_meta_from_row($wallet, $walletCustomTypeMap)), ENT_QUOTES, 'UTF-8') ?>
-                                    </option>
-                                <?php } ?>
-                            </select>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Jumlah Tarik</label>
+                            <div class="input-group input-group-outline">
+                                <input type="text" name="jumlah" id="tarik_jumlah" class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Jumlah Tarik</label>
-                        <div class="input-group input-group-outline">
-                            <input type="text" name="jumlah" id="tarik_jumlah" class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" required>
+                        <div class="col-12">
+                            <label class="form-label">Wallet Tujuan</label>
+                            <div class="input-group input-group-outline">
+                                <select name="id_wallet" id="tarik_id_wallet" class="form-control" required <?= !$hasWalletAktif ? 'disabled' : '' ?>>
+                                    <option value="">Pilih Wallet Tujuan</option>
+                                    <?php foreach ($walletAktif as $wallet) { ?>
+                                        <option value="<?= (int) $wallet['id_wallet'] ?>" <?= (int) $wallet['id_wallet'] === $defaultWalletId ? 'selected' : '' ?>>
+                                            <?= htmlspecialchars($wallet['nama_wallet'], ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars(cashflow_wallet_type_text(cashflow_wallet_type_meta_from_row($wallet, $walletCustomTypeMap)), ENT_QUOTES, 'UTF-8') ?>
+                                        </option>
+                                    <?php } ?>
+                                </select>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Catatan</label>
-                        <div class="input-group input-group-outline">
-                            <textarea name="catatan" id="tarik_catatan" class="form-control" rows="3"></textarea>
+                        <div class="col-12">
+                            <label class="form-label">Catatan</label>
+                            <div class="input-group input-group-outline">
+                                <textarea name="catatan" id="tarik_catatan" class="form-control" rows="3"></textarea>
+                            </div>
                         </div>
                     </div>
                 </div>

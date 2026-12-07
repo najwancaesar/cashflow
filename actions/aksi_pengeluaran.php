@@ -5,6 +5,7 @@ include __DIR__ . "/../includes/koneksi.php";
 include __DIR__ . "/../includes/sweetalert_helper.php";
 include __DIR__ . "/../includes/nominal_helper.php";
 include_once __DIR__ . "/../includes/csrf_helper.php";
+include_once __DIR__ . "/../includes/auth_helper.php";
 include_once __DIR__ . "/../includes/activity_log_helper.php";
 include_once __DIR__ . "/../includes/wallet_balance_helper.php";
 
@@ -186,9 +187,7 @@ function handle_pengeluaran_transaction_failure($error, $fallbackMessage) {
     show_sweetalert_and_redirect('Gagal!', $fallbackMessage, 'error', 'main.php?module=pengeluaran');
 }
 
-if (!isset($_SESSION['id_user'])) {
-    show_sweetalert_and_redirect('Gagal!', 'Silakan login terlebih dahulu.', 'error', 'login.php');
-}
+$user = cashflow_require_active_session_user($con, 'login.php');
 
 if (strtolower((string) ($_SESSION['role'] ?? '')) === 'admin') {
     show_sweetalert_and_redirect('Akses dibatasi', 'Admin tidak dapat mengelola transaksi pengeluaran.', 'warning', 'main.php?module=home');
@@ -196,7 +195,6 @@ if (strtolower((string) ($_SESSION['role'] ?? '')) === 'admin') {
 
 if (isset($_GET['act'])) {
     $action = $_GET['act'];
-    $user = (int) $_SESSION['id_user'];
 
     switch ($action) {
         case 't': // Tambah atau Update

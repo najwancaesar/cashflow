@@ -78,10 +78,6 @@ $sql = $stmtPiutang->get_result();
 
 
 <div class="container-fluid py-4">
-	<div class="row justify-content-end">
-		<div class="col-6">
-		</div>
-	</div>
 	<div class="row">
 		<div class="col-12">
 
@@ -126,7 +122,7 @@ $sql = $stmtPiutang->get_result();
 
 								<tr>
 								<td class="align-middle text-center" data-order="<?= htmlspecialchars((string) $row['tanggal'], ENT_QUOTES, 'UTF-8') ?>">
-										<span class="text-secondary text-xs font-weight-bold"><?= htmlspecialchars($row['tanggal'], ENT_QUOTES, 'UTF-8') ?></span>
+										<span class="text-secondary text-xs font-weight-bold"><?= htmlspecialchars(cashflow_format_date($row['tanggal']), ENT_QUOTES, 'UTF-8') ?></span>
 									</td>
 									<td>
 										<p class="text-xs text-secondary mb-0"><?= htmlspecialchars($row['debitur'], ENT_QUOTES, 'UTF-8') ?></p>
@@ -142,6 +138,7 @@ $sql = $stmtPiutang->get_result();
 									<p class="text-xs text-secondary mb-0"><?= htmlspecialchars(format_piutang_due_date($row['tanggal_jatuh_tempo'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
 									</td>
 									<td class="align-middle text-center text-sm">
+										<div class="d-flex flex-column align-items-start align-items-sm-center gap-1 cashflow-long-text">
 										<?php if (($row['status'] ?? '') === 'selesai') { ?>
 											<span class="badge badge-sm bg-gradient-success" style="cursor:pointer;"
 												data-piutang-revert="true"
@@ -150,7 +147,7 @@ $sql = $stmtPiutang->get_result();
 												title="Klik untuk batalkan pelunasan"
 											>Selesai ↩</span>
 											<?php if (!empty($row['tanggal_lunas']) || !empty($row['wallet_penerimaan_nama'])) { ?>
-												<small class="d-block text-xs text-secondary mt-1">
+												<small class="d-block text-xs text-secondary mt-1 cashflow-long-text">
 													Diterima ke
 													<strong><?= htmlspecialchars($row['wallet_penerimaan_nama'] ?? 'Wallet: -', ENT_QUOTES, 'UTF-8') ?></strong>
 												<?php if (!empty($row['id_wallet_penerimaan'])) { ?>
@@ -173,9 +170,10 @@ $sql = $stmtPiutang->get_result();
 												<?= htmlspecialchars($dueBadge['label'], ENT_QUOTES, 'UTF-8') ?>
 											</button>
 											<?php if (!$hasActiveWallet) { ?>
-												<small class="d-block text-xs text-danger mt-1">Buat/aktifkan wallet terlebih dahulu.</small>
+												<small class="d-block text-xs text-danger mt-1 cashflow-long-text">Buat/aktifkan wallet terlebih dahulu.</small>
 											<?php } ?>
 										<?php } ?>
+										</div>
 									</td>
 										<td class="align-middle cashflow-action-col">
 											<div class="cashflow-action-group">
@@ -235,7 +233,7 @@ $sql = $stmtPiutang->get_result();
 <!-- Modal Simpan -->
 <div class="modal fade" id="modalTambah" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
 	aria-labelledby="staticBackdropLabel" aria-hidden="true">
-	<div class="modal-dialog modal-dialog-centered modal-sm">
+	<div class="modal-dialog modal-dialog-centered modal-md">
 		<div class="modal-content">
 			<form action="actions/aksi_piutang.php?act=t" method="post">
 				<?= csrf_input() ?>
@@ -248,36 +246,38 @@ $sql = $stmtPiutang->get_result();
 					</div>
 				</div>
 				<div class="modal-body">
-					<div class="row">
-						<label class="form-label">Tanggal</label>
-						<div class="input-group input-group-outline">
-							<input type="date" name="tanggal" id="tanggal" class="form-control" required>
-							<input type="hidden" value="<?= (int) $_SESSION['id_user'] ?>" name="user">
-							<input type="hidden" name="id_piutang" id="id_piutang" class="form-control">
+					<div class="row g-3">
+						<div class="col-12 col-sm-6">
+							<label class="form-label">Tanggal</label>
+							<div class="input-group input-group-outline">
+								<input type="date" name="tanggal" id="tanggal" class="form-control" required>
+								<input type="hidden" value="<?= (int) $_SESSION['id_user'] ?>" name="user">
+								<input type="hidden" name="id_piutang" id="id_piutang" class="form-control">
+							</div>
 						</div>
-					</div>
-					<div class="row my-3">
-						<label>Tanggal Jatuh Tempo</label>
-						<div class="input-group input-group-outline">
-							<input type="date" name="tanggal_jatuh_tempo" id="tanggal_jatuh_tempo" class="form-control">
+						<div class="col-12 col-sm-6">
+							<label class="form-label">Tanggal Jatuh Tempo</label>
+							<div class="input-group input-group-outline">
+								<input type="date" name="tanggal_jatuh_tempo" id="tanggal_jatuh_tempo" class="form-control">
+							</div>
 						</div>
-					</div>
-					<div class="row my-3">
-						<label>Debitur</label>
-						<div class="input-group input-group-outline">
-							<input type="text" name="debitur" id="debitur" class="form-control" maxlength="100" required>
+						<div class="col-12 col-sm-6">
+							<label class="form-label">Debitur</label>
+							<div class="input-group input-group-outline">
+								<input type="text" name="debitur" id="debitur" class="form-control" maxlength="100" required>
+							</div>
 						</div>
-					</div>
-					<div class="row my-3">
-						<label>Jumlah piutang</label>
-						<div class="input-group input-group-outline">
-							<input type="text" name="jumlah" id="jumlah" required class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 750.000">
+						<div class="col-12 col-sm-6">
+							<label class="form-label">Jumlah piutang</label>
+							<div class="input-group input-group-outline">
+								<input type="text" name="jumlah" id="jumlah" required class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 750.000">
+							</div>
 						</div>
-					</div>
-					<div class="row my-3">
-						<label>Catatan</label>
-						<div class="input-group input-group-outline">
-							<textarea name="catatan" id="catatan" class="form-control" cols="10" rows="3" maxlength="1000"></textarea>
+						<div class="col-12">
+							<label class="form-label">Catatan</label>
+							<div class="input-group input-group-outline">
+								<textarea name="catatan" id="catatan" class="form-control" cols="10" rows="3" maxlength="1000"></textarea>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -293,7 +293,7 @@ $sql = $stmtPiutang->get_result();
 <!-- Modal Pelunasan Piutang -->
 <div class="modal fade" id="modalLunasPiutang" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
 	aria-labelledby="modalLunasPiutangLabel" aria-hidden="true">
-	<div class="modal-dialog modal-dialog-centered modal-sm">
+	<div class="modal-dialog modal-dialog-centered modal-md">
 		<div class="modal-content">
 			<form action="actions/aksi_piutang.php?act=l" method="post">
 				<?= csrf_input() ?>
@@ -307,25 +307,27 @@ $sql = $stmtPiutang->get_result();
 				<div class="modal-body">
 					<input type="hidden" name="id_piutang" id="lunas_id_piutang">
 					<p class="text-sm text-secondary mb-3" id="lunas_piutang_info">Pilih wallet penerimaan untuk melunasi piutang.</p>
-					<div class="row my-3">
-						<label>Wallet Penerimaan</label>
-						<div class="input-group input-group-outline">
-							<select name="id_wallet_penerimaan" id="id_wallet_penerimaan" class="form-control" required>
-								<option value="">Pilih wallet</option>
-								<?php foreach ($activeWallets as $wallet) { ?>
-									<option value="<?= (int) $wallet['id_wallet'] ?>">
-										<?= htmlspecialchars($wallet['nama_wallet'], ENT_QUOTES, 'UTF-8') ?>
-										(<?= htmlspecialchars(cashflow_wallet_type_text(cashflow_wallet_type_meta_from_row($wallet, $walletCustomTypeMap)), ENT_QUOTES, 'UTF-8') ?>)
-										<?= (int) ($wallet['is_default'] ?? 0) === 1 ? ' - Default' : '' ?>
-									</option>
-								<?php } ?>
-							</select>
+					<div class="row g-3">
+						<div class="col-12">
+							<label class="form-label">Wallet Penerimaan</label>
+							<div class="input-group input-group-outline">
+								<select name="id_wallet_penerimaan" id="id_wallet_penerimaan" class="form-control" required>
+									<option value="">Pilih wallet</option>
+									<?php foreach ($activeWallets as $wallet) { ?>
+										<option value="<?= (int) $wallet['id_wallet'] ?>">
+											<?= htmlspecialchars($wallet['nama_wallet'], ENT_QUOTES, 'UTF-8') ?>
+											(<?= htmlspecialchars(cashflow_wallet_type_text(cashflow_wallet_type_meta_from_row($wallet, $walletCustomTypeMap)), ENT_QUOTES, 'UTF-8') ?>)
+											<?= (int) ($wallet['is_default'] ?? 0) === 1 ? ' - Default' : '' ?>
+										</option>
+									<?php } ?>
+								</select>
+							</div>
 						</div>
-					</div>
-					<div class="row my-3">
-						<label>Tanggal Lunas</label>
-						<div class="input-group input-group-outline">
-							<input type="date" name="tanggal_lunas" id="tanggal_lunas_piutang" value="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>" class="form-control" required>
+						<div class="col-12">
+							<label class="form-label">Tanggal Lunas</label>
+							<div class="input-group input-group-outline">
+								<input type="date" name="tanggal_lunas" id="tanggal_lunas_piutang" value="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>" class="form-control" required>
+							</div>
 						</div>
 					</div>
 				</div>

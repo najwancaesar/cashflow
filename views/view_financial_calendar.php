@@ -92,7 +92,7 @@ $filteredCalendarEvents = array_values(array_filter($calendarEvents, static func
                         <?php } ?>
                     </div>
 
-                    <form method="get" action="main.php" class="calendar-filter-grid mb-4">
+                    <form method="get" action="main.php" class="cf-filter-grid cf-filter-grid--4 calendar-filter-grid mb-4">
                         <input type="hidden" name="module" value="kalender_keuangan">
                         <div>
                             <label for="calendarDateStart" class="form-label">Dari Tanggal</label>
@@ -147,7 +147,7 @@ $filteredCalendarEvents = array_values(array_filter($calendarEvents, static func
                                 </select>
                             </div>
                         </div>
-                        <div class="calendar-filter-actions">
+                        <div class="cf-filter-actions calendar-filter-actions">
                             <button type="submit" class="btn btn-info mb-0">Tampilkan</button>
                             <a href="main.php?module=kalender_keuangan" class="btn btn-outline-secondary mb-0">Reset</a>
                         </div>

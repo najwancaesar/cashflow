@@ -5,6 +5,7 @@ include __DIR__ . "/../includes/koneksi.php";
 include __DIR__ . "/../includes/sweetalert_helper.php";
 include __DIR__ . "/../includes/nominal_helper.php";
 include_once __DIR__ . "/../includes/csrf_helper.php";
+include_once __DIR__ . "/../includes/auth_helper.php";
 include_once __DIR__ . "/../includes/activity_log_helper.php";
 include_once __DIR__ . "/../includes/wallet_type_helper.php";
 
@@ -112,15 +113,12 @@ function count_wallet_financial_relations($con, $walletId)
     return (int) ($row['total'] ?? 0);
 }
 
-if (!isset($_SESSION['id_user'])) {
-    show_sweetalert_and_redirect('Login diperlukan', 'Silakan login terlebih dahulu.', 'warning', 'login.php');
-}
+$userId = cashflow_require_active_session_user($con, 'login.php');
 
 if (strtolower((string) ($_SESSION['role'] ?? '')) === 'admin') {
     show_sweetalert_and_redirect('Akses dibatasi', 'Admin tidak dapat mengelola wallet user pada phase ini.', 'warning', 'main.php?module=home');
 }
 
-$userId = (int) $_SESSION['id_user'];
 $act = $_GET['act'] ?? '';
 
 if ($act === 't') {
