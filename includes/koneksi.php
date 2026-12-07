@@ -1,6 +1,8 @@
 <?php
 
 date_default_timezone_set('Asia/Jakarta');
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 
 if (!function_exists('cashflow_render_service_unavailable')) {
     function cashflow_render_service_unavailable()
@@ -101,7 +103,9 @@ if ($dbConfig === null) {
     cashflow_render_service_unavailable();
 }
 
-if (($dbConfig['app_env'] ?? '') === 'production') {
+if (($dbConfig['app_env'] ?? '') === 'local') {
+    ini_set('display_errors', '1');
+} else {
     ini_set('display_errors', '0');
     ini_set('log_errors', '1');
 }

@@ -4,6 +4,7 @@ cashflow_start_session();
 include __DIR__ . '/../includes/koneksi.php';
 include __DIR__ . '/../includes/sweetalert_helper.php';
 include_once __DIR__ . '/../includes/csrf_helper.php';
+include_once __DIR__ . '/../includes/auth_helper.php';
 include_once __DIR__ . '/../includes/activity_log_helper.php';
 include_once __DIR__ . '/../includes/wallet_type_helper.php';
 
@@ -80,9 +81,7 @@ function wallet_type_fetch_owned($con, $typeId, $userId)
     return $row ?: null;
 }
 
-if (!isset($_SESSION['id_user'])) {
-    wallet_type_redirect('Login diperlukan', 'Silakan login terlebih dahulu.');
-}
+$userId = cashflow_require_active_session_user($con, 'login.php');
 
 if (strtolower((string) ($_SESSION['role'] ?? '')) === 'admin') {
     wallet_type_redirect('Akses dibatasi', 'Admin tidak dapat mengelola tipe wallet user.');
@@ -100,7 +99,6 @@ if (!cashflow_wallet_type_schema_ready($con)) {
     wallet_type_redirect('Fitur belum aktif', 'Jalankan migration custom tipe wallet Sprint 1 terlebih dahulu.', 'info');
 }
 
-$userId = (int) $_SESSION['id_user'];
 $act = (string) ($_GET['act'] ?? '');
 
 if ($act === 'save') {

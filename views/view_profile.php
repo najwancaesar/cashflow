@@ -182,15 +182,21 @@ $accountLabel = (($user['role'] ?? '') === 'admin') ? 'Administrator' : 'Persona
                 <div class="modal-body">
                     <div class="row g-3">
                         <div class="col-12">
-                            <label class="form-label">Password</label>
+                            <label class="form-label">Password Saat Ini</label>
                             <div class="input-group input-group-outline">
-                                <input type="password" name="password_baru" class="form-control" required>
+                                <input type="password" name="password_lama" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Password Baru</label>
+                            <div class="input-group input-group-outline">
+                                <input type="password" name="password_baru" class="form-control" minlength="6" maxlength="72" required>
                             </div>
                         </div>
                         <div class="col-12">
                             <label class="form-label">Konfirmasi Password</label>
                             <div class="input-group input-group-outline">
-                                <input type="password" name="konfirmasi_password" class="form-control" required>
+                                <input type="password" name="konfirmasi_password" class="form-control" minlength="6" maxlength="72" required>
                             </div>
                         </div>
                     </div>

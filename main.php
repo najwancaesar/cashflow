@@ -1,8 +1,27 @@
 <?php
 require_once __DIR__ . "/includes/session_init.php";
 cashflow_start_session();
-if(!isset($_SESSION['nama'])){
-    header('Location: ./');
+include_once __DIR__ . "/includes/koneksi.php";
+include_once __DIR__ . "/includes/sweetalert_helper.php";
+include_once __DIR__ . "/includes/auth_helper.php";
+
+cashflow_require_active_session_user($con, './', 'login.php', true);
+
+$adminOnlyModules = ['pengguna', 'audit_log'];
+$userOnlyModules = ['wallet', 'transfer_wallet', 'saving_goal', 'recurring', 'kalender_keuangan', 'kategori', 'pemasukan', 'pengeluaran', 'hutang', 'piutang', 'laporan'];
+$currentRole = strtolower((string) ($_SESSION['role'] ?? ''));
+$isAdminUser = $currentRole === 'admin';
+$requestedModule = (string) ($_GET['module'] ?? 'home');
+
+if (in_array($requestedModule, $adminOnlyModules, true) && !$isAdminUser) {
+    set_sweetalert_flash('Akses ditolak', 'Modul pengguna hanya bisa diakses oleh admin.', 'warning');
+    header('Location: main.php?module=home');
+    exit;
+}
+
+if (in_array($requestedModule, $userOnlyModules, true) && $isAdminUser) {
+    set_sweetalert_flash('Akses dibatasi', 'Admin hanya dapat memantau sistem dan mengelola user.', 'warning');
+    header('Location: main.php?module=home');
     exit;
 }
 

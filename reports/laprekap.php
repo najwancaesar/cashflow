@@ -7,6 +7,7 @@ require_once __DIR__ . "/../includes/session_init.php";
 cashflow_start_session();
 include __DIR__ . "/../includes/koneksi.php";
 include_once __DIR__ . "/../includes/csrf_helper.php";
+include_once __DIR__ . "/../includes/auth_helper.php";
 
 function report_abort($statusCode, $message)
 {
@@ -21,7 +22,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     report_abort(405, 'Method request tidak diizinkan.');
 }
 
-if (!isset($_SESSION['id_user'])) {
+$activeSessionUser = cashflow_fetch_active_session_user($con);
+if (!$activeSessionUser) {
     report_abort(401, 'Silakan login terlebih dahulu.');
 }
 
@@ -82,6 +84,22 @@ function parse_report_date_range($dateRange, $tanggalAwal = '', $tanggalAkhir = 
 function report_escape($value)
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
+function report_csv_cell($value)
+{
+    $stringValue = (string) $value;
+    $trimmedLeft = ltrim($stringValue);
+    if ($trimmedLeft !== '' && in_array($trimmedLeft[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+        return "'" . $stringValue;
+    }
+
+    return $stringValue;
+}
+
+function report_write_csv_row($csvOutput, array $fields, $delimiter = ';')
+{
+    fputcsv($csvOutput, array_map('report_csv_cell', $fields), $delimiter);
 }
 
 function build_report_filename($table, $tglAwal, $tglAkhir, $extension)
@@ -727,20 +745,20 @@ if ($output === 'csv') {
     $csvOutput = fopen('php://output', 'w');
     fprintf($csvOutput, chr(0xEF) . chr(0xBB) . chr(0xBF));
 
-    fputcsv($csvOutput, ['CashFlow Control'], ';');
-    fputcsv($csvOutput, ['Jenis Laporan', $jenisLaporan], ';');
-    fputcsv($csvOutput, ['Periode', $periodeLabel], ';');
-    fputcsv($csvOutput, ['Kategori', $labelKategoriRingkas], ';');
-    fputcsv($csvOutput, ['Wallet', $labelWalletRingkas], ';');
-    fputcsv($csvOutput, ['Jumlah Transaksi', (string) $jumlahTransaksi], ';');
-    fputcsv($csvOutput, ['Total Nominal', (string) $total], ';');
-    fputcsv($csvOutput, [], ';');
+    report_write_csv_row($csvOutput, ['CashFlow Control'], ';');
+    report_write_csv_row($csvOutput, ['Jenis Laporan', $jenisLaporan], ';');
+    report_write_csv_row($csvOutput, ['Periode', $periodeLabel], ';');
+    report_write_csv_row($csvOutput, ['Kategori', $labelKategoriRingkas], ';');
+    report_write_csv_row($csvOutput, ['Wallet', $labelWalletRingkas], ';');
+    report_write_csv_row($csvOutput, ['Jumlah Transaksi', (string) $jumlahTransaksi], ';');
+    report_write_csv_row($csvOutput, ['Total Nominal', (string) $total], ';');
+    report_write_csv_row($csvOutput, [], ';');
 
     if ($isCombinedReport) {
-        fputcsv($csvOutput, ['tanggal', 'jenis_aktivitas', 'wallet_sumber', 'detail', 'nominal', 'status', 'catatan'], ';');
+        report_write_csv_row($csvOutput, ['tanggal', 'jenis_aktivitas', 'wallet_sumber', 'detail', 'nominal', 'status', 'catatan'], ';');
 
         foreach ($reportRows as $row) {
-            fputcsv($csvOutput, [
+            report_write_csv_row($csvOutput, [
                 date('d M Y', strtotime($row['tanggal'])),
                 $row['jenis_aktivitas'] ?? '-',
                 $row['wallet_sumber'] ?? '-',
@@ -751,10 +769,10 @@ if ($output === 'csv') {
             ], ';');
         }
     } elseif ($isTransferReport) {
-        fputcsv($csvOutput, ['Tanggal', 'Wallet Asal', 'Wallet Tujuan', 'Jumlah', 'Status', 'Catatan'], ';');
+        report_write_csv_row($csvOutput, ['Tanggal', 'Wallet Asal', 'Wallet Tujuan', 'Jumlah', 'Status', 'Catatan'], ';');
 
         foreach ($reportRows as $row) {
-            fputcsv($csvOutput, [
+            report_write_csv_row($csvOutput, [
                 date('d M Y', strtotime($row['tanggal'])),
                 $row['nama_wallet_asal'] ?? 'Wallet tidak ditemukan',
                 $row['nama_wallet_tujuan'] ?? 'Wallet tidak ditemukan',
@@ -764,10 +782,10 @@ if ($output === 'csv') {
             ], ';');
         }
     } elseif ($isSavingGoalReport) {
-        fputcsv($csvOutput, ['Tanggal', 'Celengan', 'Tipe', 'Wallet', 'Jumlah', 'Catatan'], ';');
+        report_write_csv_row($csvOutput, ['Tanggal', 'Celengan', 'Tipe', 'Wallet', 'Jumlah', 'Catatan'], ';');
 
         foreach ($reportRows as $row) {
-            fputcsv($csvOutput, [
+            report_write_csv_row($csvOutput, [
                 date('d M Y', strtotime($row['tanggal'])),
                 $row['nama_goal'] ?? '-',
                 $row['tipe'] ?? '-',
@@ -790,7 +808,7 @@ if ($output === 'csv') {
             $headers[] = 'Status';
         }
 
-        fputcsv($csvOutput, $headers, ';');
+        report_write_csv_row($csvOutput, $headers, ';');
 
         foreach ($reportRows as $index => $row) {
             $line = [
@@ -812,52 +830,52 @@ if ($output === 'csv') {
                 $line[] = $row['status'] ?? '-';
             }
 
-            fputcsv($csvOutput, $line, ';');
+            report_write_csv_row($csvOutput, $line, ';');
         }
     }
 
     if (!empty($summaryRows)) {
-        fputcsv($csvOutput, [], ';');
+        report_write_csv_row($csvOutput, [], ';');
 
         if ($isCombinedReport) {
-            fputcsv($csvOutput, ['Ringkasan Laporan Gabungan'], ';');
-            fputcsv($csvOutput, ['Aktivitas', 'Jumlah Transaksi', 'Total'], ';');
+            report_write_csv_row($csvOutput, ['Ringkasan Laporan Gabungan'], ';');
+            report_write_csv_row($csvOutput, ['Aktivitas', 'Jumlah Transaksi', 'Total'], ';');
 
             foreach ($summaryRows as $row) {
-                fputcsv($csvOutput, [
+                report_write_csv_row($csvOutput, [
                     $row['nama_rekap'] ?? '-',
                     (string) ((int) ($row['total_transaksi'] ?? 0)),
                     (string) ((float) ($row['total_jumlah'] ?? 0)),
                 ], ';');
             }
         } elseif ($supportsKategori) {
-            fputcsv($csvOutput, ['Rekap Total Per Kategori'], ';');
-            fputcsv($csvOutput, ['Kategori', 'Jumlah Transaksi', 'Total'], ';');
+            report_write_csv_row($csvOutput, ['Rekap Total Per Kategori'], ';');
+            report_write_csv_row($csvOutput, ['Kategori', 'Jumlah Transaksi', 'Total'], ';');
 
             foreach ($summaryRows as $row) {
-                fputcsv($csvOutput, [
+                report_write_csv_row($csvOutput, [
                     $row['nama_kategori'] ?? 'Belum dikategorikan',
                     (string) ((int) ($row['total_transaksi'] ?? 0)),
                     (string) ((float) ($row['total_jumlah'] ?? 0)),
                 ], ';');
             }
         } elseif ($isTransferReport) {
-            fputcsv($csvOutput, ['Rekap Transfer Per Status'], ';');
-            fputcsv($csvOutput, ['Status', 'Jumlah Transaksi', 'Total'], ';');
+            report_write_csv_row($csvOutput, ['Rekap Transfer Per Status'], ';');
+            report_write_csv_row($csvOutput, ['Status', 'Jumlah Transaksi', 'Total'], ';');
 
             foreach ($summaryRows as $row) {
-                fputcsv($csvOutput, [
+                report_write_csv_row($csvOutput, [
                     $row['nama_rekap'] ?? '-',
                     (string) ((int) ($row['total_transaksi'] ?? 0)),
                     (string) ((float) ($row['total_jumlah'] ?? 0)),
                 ], ';');
             }
         } elseif ($isSavingGoalReport) {
-            fputcsv($csvOutput, ['Rekap Celengan Virtual'], ';');
-            fputcsv($csvOutput, ['Celengan', 'Jumlah Transaksi', 'Total Setor', 'Total Tarik', 'Saldo Bersih'], ';');
+            report_write_csv_row($csvOutput, ['Rekap Celengan Virtual'], ';');
+            report_write_csv_row($csvOutput, ['Celengan', 'Jumlah Transaksi', 'Total Setor', 'Total Tarik', 'Saldo Bersih'], ';');
 
             foreach ($summaryRows as $row) {
-                fputcsv($csvOutput, [
+                report_write_csv_row($csvOutput, [
                     $row['nama_rekap'] ?? '-',
                     (string) ((int) ($row['total_transaksi'] ?? 0)),
                     (string) ((float) ($row['total_setor'] ?? 0)),

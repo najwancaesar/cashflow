@@ -4,6 +4,7 @@ cashflow_start_session();
 include __DIR__ . "/../includes/koneksi.php";
 include_once __DIR__ . "/../includes/csrf_helper.php";
 include_once __DIR__ . "/../includes/sweetalert_helper.php";
+include_once __DIR__ . "/../includes/auth_helper.php";
 include_once __DIR__ . "/../includes/budget_helper.php";
 
 $redirectKategori = 'main.php?module=kategori';
@@ -31,9 +32,7 @@ function parse_budget_nominal($value)
     return ltrim($normalized, '0') === '' ? '0' : ltrim($normalized, '0');
 }
 
-if (!isset($_SESSION['id_user'])) {
-    redirect_budget('Login diperlukan', 'Silakan login terlebih dahulu.', 'warning');
-}
+$userId = cashflow_require_active_session_user($con, 'login.php');
 
 if (strtolower((string) ($_SESSION['role'] ?? '')) === 'admin') {
     redirect_budget('Akses dibatasi', 'Admin tidak dapat mengelola budget kategori.', 'warning');
@@ -46,8 +45,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 if (!verify_csrf_token()) {
     redirect_budget('Session kadaluarsa', 'Token keamanan tidak valid. Silakan coba lagi.', 'warning');
 }
-
-$userId = (int) $_SESSION['id_user'];
 $idKategori = isset($_POST['id_kategori']) ? (int) $_POST['id_kategori'] : 0;
 $bulan = isset($_POST['bulan']) ? (int) $_POST['bulan'] : 0;
 $tahun = isset($_POST['tahun']) ? (int) $_POST['tahun'] : 0;

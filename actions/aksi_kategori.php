@@ -4,6 +4,7 @@ cashflow_start_session();
 include __DIR__ . "/../includes/koneksi.php";
 include __DIR__ . "/../includes/sweetalert_helper.php";
 include_once __DIR__ . "/../includes/csrf_helper.php";
+include_once __DIR__ . "/../includes/auth_helper.php";
 
 function clean_input($data) {
     return trim((string) $data);
@@ -56,15 +57,12 @@ function kategori_duplikat($namaKategori, $tipeKategori, $userId, $excludeId = n
     return is_array($kategori);
 }
 
-if (!isset($_SESSION['id_user'])) {
-    show_sweetalert_and_redirect('Login diperlukan', 'Silakan login terlebih dahulu.', 'warning', 'login.php');
-}
+$userId = cashflow_require_active_session_user($con, 'login.php');
 
 if (strtolower((string) ($_SESSION['role'] ?? '')) === 'admin') {
     show_sweetalert_and_redirect('Akses dibatasi', 'Admin tidak dapat mengelola kategori transaksi.', 'warning', 'main.php?module=home');
 }
 
-$userId = (int) $_SESSION['id_user'];
 $act = $_GET['act'] ?? '';
 
 if ($act === 't') {

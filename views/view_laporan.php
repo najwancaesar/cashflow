@@ -296,7 +296,7 @@ if ($userYangSedangLogin > 0) {
     $(function() {
         var start = moment().subtract(29, 'days');
         var end = moment();
-        var kategoriOptions = <?= json_encode($kategoriOptions, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+        var kategoriOptions = <?= json_encode($kategoriOptions, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;
 
         function syncDateRangeInput() {
             var tanggalAwal = $('#tanggal_awal').val();

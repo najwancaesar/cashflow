@@ -2784,24 +2784,24 @@ $(document).ready(function() {
         new Chart(cashflowTrendCanvas.getContext("2d"), {
             type: "line",
             data: {
-                labels: <?= json_encode($cashflow_trend['labels']) ?>,
+                labels: <?= json_encode($cashflow_trend['labels'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>,
                 datasets: [{
                     label: "Pemasukan",
-                    data: <?= json_encode($cashflow_trend['pemasukan']) ?>,
+                    data: <?= json_encode($cashflow_trend['pemasukan'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>,
                     borderColor: "#22c55e",
                     backgroundColor: "rgba(34, 197, 94, 0.12)",
                     tension: 0.35,
                     fill: false
                 }, {
                     label: "Pengeluaran",
-                    data: <?= json_encode($cashflow_trend['pengeluaran']) ?>,
+                    data: <?= json_encode($cashflow_trend['pengeluaran'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>,
                     borderColor: "#ef4444",
                     backgroundColor: "rgba(239, 68, 68, 0.12)",
                     tension: 0.35,
                     fill: false
                 }, {
                     label: "Net Cashflow",
-                    data: <?= json_encode($cashflow_trend['net']) ?>,
+                    data: <?= json_encode($cashflow_trend['net'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>,
                     borderColor: "#0ea5e9",
                     backgroundColor: "rgba(14, 165, 233, 0.12)",
                     tension: 0.35,
@@ -2851,9 +2851,9 @@ $(document).ready(function() {
         new Chart(pemasukanKategoriCanvas.getContext("2d"), {
             type: "doughnut",
             data: {
-                labels: <?= json_encode($chart_kategori_pemasukan['labels']) ?>,
+                labels: <?= json_encode($chart_kategori_pemasukan['labels'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>,
                 datasets: [{
-                    data: <?= json_encode($chart_kategori_pemasukan['values']) ?>,
+                    data: <?= json_encode($chart_kategori_pemasukan['values'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>,
                     backgroundColor: ['#22c55e', '#14b8a6', '#0ea5e9', '#3b82f6', '#94a3b8'],
                     borderWidth: 0
                 }]
@@ -2880,9 +2880,9 @@ $(document).ready(function() {
         new Chart(pengeluaranKategoriCanvas.getContext("2d"), {
             type: "doughnut",
             data: {
-                labels: <?= json_encode($chart_kategori_pengeluaran['labels']) ?>,
+                labels: <?= json_encode($chart_kategori_pengeluaran['labels'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>,
                 datasets: [{
-                    data: <?= json_encode($chart_kategori_pengeluaran['values']) ?>,
+                    data: <?= json_encode($chart_kategori_pengeluaran['values'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>,
                     backgroundColor: ['#ef4444', '#f97316', '#f59e0b', '#fb7185', '#94a3b8'],
                     borderWidth: 0
                 }]
