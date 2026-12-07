@@ -1,8 +1,10 @@
 <?php
-session_start();
+require_once __DIR__ . '/../includes/session_init.php';
+cashflow_start_session();
 include __DIR__ . '/../includes/koneksi.php';
 include_once __DIR__ . '/../includes/csrf_helper.php';
 include_once __DIR__ . '/../includes/sweetalert_helper.php';
+include_once __DIR__ . '/../includes/auth_helper.php';
 include_once __DIR__ . '/../includes/activity_log_helper.php';
 include_once __DIR__ . '/../includes/archive_helper.php';
 
@@ -18,9 +20,7 @@ $disabledArchiveRedirect = $disabledArchiveEntity
     ? 'main.php?module=' . $disabledArchiveEntity['module']
     : 'main.php?module=home';
 
-if ((int) ($_SESSION['id_user'] ?? 0) <= 0) {
-    show_sweetalert_and_redirect('Login diperlukan', 'Silakan login terlebih dahulu.', 'warning', 'login.php');
-}
+cashflow_require_active_session_user($con, 'login.php');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !verify_csrf_token()) {
     show_sweetalert_and_redirect('Akses ditolak', 'Permintaan Archive/Restore tidak valid.', 'error', $disabledArchiveRedirect);
 }

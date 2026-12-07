@@ -1,10 +1,12 @@
 <?php
-session_start();
+require_once __DIR__ . "/../includes/session_init.php";
+cashflow_start_session();
 include __DIR__ . "/../includes/koneksi.php";
 include __DIR__ . "/../includes/sweetalert_helper.php";
 include __DIR__ . "/../includes/default_categories.php";
 include __DIR__ . "/../includes/avatar_helper.php";
 include __DIR__ . "/../includes/csrf_helper.php";
+include_once __DIR__ . "/../includes/auth_helper.php";
 include_once __DIR__ . "/../includes/activity_log_helper.php";
 
 $act = $_GET['act'] ?? '';
@@ -172,7 +174,9 @@ function generate_profile_photo_filename($extension)
     return $randomName . '.' . $extension;
 }
 
-require_authenticated_user($currentUserId);
+$currentUserId = cashflow_require_active_session_user($con, 'login.php');
+$currentUserRole = strtolower((string) ($_SESSION['role'] ?? ''));
+$isAdmin = $currentUserRole === 'admin';
 
 if ($act === 't') {
     require_post_csrf_user('main.php?module=pengguna');
@@ -194,6 +198,10 @@ if ($act === 't') {
 
     if ($passwordRaw !== $passwordConfirm) {
         show_sweetalert_and_redirect('Konfirmasi gagal', 'Password dan konfirmasi password tidak sesuai.', 'error', 'main.php?module=pengguna');
+    }
+
+    if (strlen($passwordRaw) < 6 || strlen($passwordRaw) > 72) {
+        show_sweetalert_and_redirect('Password tidak valid', 'Password harus terdiri dari 6-72 karakter.', 'warning', 'main.php?module=pengguna');
     }
 
     if (!validate_role_value($role) || !validate_active_value($isActive)) {
@@ -303,6 +311,10 @@ if ($act === 'r') {
         show_sweetalert_and_redirect('Konfirmasi gagal', 'Password baru dan konfirmasi password tidak sesuai.', 'error', 'main.php?module=pengguna');
     }
 
+    if (strlen($passwordBaru) < 6 || strlen($passwordBaru) > 72) {
+        show_sweetalert_and_redirect('Password tidak valid', 'Password baru harus terdiri dari 6-72 karakter.', 'warning', 'main.php?module=pengguna');
+    }
+
     if (!fetch_user_by_id($con, $targetUserId)) {
         show_sweetalert_and_redirect('User tidak ditemukan', 'User yang ingin direset password-nya tidak ditemukan.', 'error', 'main.php?module=pengguna');
     }
@@ -322,10 +334,28 @@ if ($act === 'e') {
     $id_user = (int) ($_POST['id_user'] ?? 0);
     require_account_owner($id_user, $currentUserId);
 
+    $existingProfileUser = fetch_user_by_id($con, $id_user);
+    if (!$existingProfileUser) {
+        show_sweetalert_and_redirect('User tidak ditemukan', 'Akun tidak ditemukan.', 'error', 'main.php?module=profile');
+    }
+    $oldFotoFilename = (string) ($existingProfileUser['foto'] ?? '');
+
     $username = clean_text($_POST['username'] ?? '');
     $nama = clean_text($_POST['nama'] ?? '');
     $email = clean_text($_POST['email'] ?? '');
     $no_telp = clean_text($_POST['no_telp'] ?? '');
+
+    if ($username === '' || mb_strlen($username, 'UTF-8') > 20 || preg_match('/\s/', $username)) {
+        show_sweetalert_and_redirect('Data tidak valid', 'Username wajib diisi (maksimal 20 karakter tanpa spasi).', 'warning', "main.php?module=profile&id=$id_user");
+    }
+
+    if ($nama === '' || mb_strlen($nama, 'UTF-8') > 50) {
+        show_sweetalert_and_redirect('Data tidak valid', 'Nama wajib diisi dan maksimal 50 karakter.', 'warning', "main.php?module=profile&id=$id_user");
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 50) {
+        show_sweetalert_and_redirect('Data tidak valid', 'Format email tidak valid atau melebihi 50 karakter.', 'warning', "main.php?module=profile&id=$id_user");
+    }
 
     if (username_or_email_exists($con, $username, $email, $id_user)) {
         show_sweetalert_and_redirect('Data sudah dipakai', 'Username atau email sudah digunakan akun lain.', 'warning', "main.php?module=profile&id=$id_user");
@@ -396,6 +426,16 @@ if ($act === 'e') {
         $stmt->execute();
         $stmt->close();
 
+        if ($oldFotoFilename !== '' && $oldFotoFilename !== 'default.png' && $oldFotoFilename !== default_avatar_filename()) {
+            $safeOldFoto = basename($oldFotoFilename);
+            if ($safeOldFoto !== '' && $safeOldFoto !== $namafile) {
+                $oldFotoPath = $uploadDir . $safeOldFoto;
+                if (is_file($oldFotoPath)) {
+                    @unlink($oldFotoPath);
+                }
+            }
+        }
+
         $_SESSION['username'] = $username;
         $_SESSION['nama'] = $nama;
         $_SESSION['foto'] = $namafile;
@@ -419,19 +459,25 @@ if ($act === 'p') {
     $id_user = (int) ($_POST['id_user'] ?? 0);
     require_account_owner($id_user, $currentUserId);
 
+    $passwordLama = (string) ($_POST['password_lama'] ?? '');
     $passwordBaru = (string) ($_POST['password_baru'] ?? '');
     $konfirmasiPassword = (string) ($_POST['konfirmasi_password'] ?? '');
 
-    if (trim($passwordBaru) === '' || trim($konfirmasiPassword) === '') {
-        show_sweetalert_and_redirect('Data belum lengkap', 'Password baru dan konfirmasi password wajib diisi.', 'warning', "main.php?module=profile&id=$id_user");
+    if (trim($passwordLama) === '' || trim($passwordBaru) === '' || trim($konfirmasiPassword) === '') {
+        show_sweetalert_and_redirect('Data belum lengkap', 'Password saat ini, password baru, dan konfirmasi password wajib diisi.', 'warning', "main.php?module=profile&id=$id_user");
+    }
+
+    $currentUserRow = fetch_user_by_id($con, $id_user);
+    if (!$currentUserRow || !password_verify($passwordLama, (string) ($currentUserRow['password'] ?? ''))) {
+        show_sweetalert_and_redirect('Password lama salah', 'Password saat ini tidak sesuai.', 'error', "main.php?module=profile&id=$id_user");
     }
 
     if ($passwordBaru !== $konfirmasiPassword) {
         show_sweetalert_and_redirect('Konfirmasi gagal', 'Password baru dan konfirmasi password tidak sesuai.', 'error', "main.php?module=profile&id=$id_user");
     }
 
-    if (strlen($passwordBaru) < 6) {
-        show_sweetalert_and_redirect('Password terlalu pendek', 'Password baru minimal 6 karakter.', 'warning', "main.php?module=profile&id=$id_user");
+    if (strlen($passwordBaru) < 6 || strlen($passwordBaru) > 72) {
+        show_sweetalert_and_redirect('Password tidak valid', 'Password baru harus terdiri dari 6-72 karakter.', 'warning', "main.php?module=profile&id=$id_user");
     }
 
     $password = password_hash($passwordBaru, PASSWORD_DEFAULT);

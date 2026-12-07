@@ -19,7 +19,7 @@ $kategoriOptions = [
 ];
 $walletOptions = [];
 $reportLogoPath = 'assets/img/logocv.jpg';
-$hasReportLogo = is_file(__DIR__ . '/' . $reportLogoPath);
+$hasReportLogo = is_file(dirname(__DIR__) . '/' . $reportLogoPath);
 
 if ($userYangSedangLogin > 0) {
     $kategoriQuery = "SELECT id_kategori, nama_kategori, tipe_kategori
@@ -68,10 +68,6 @@ if ($userYangSedangLogin > 0) {
 ?>
 
 <div class="container-fluid py-4">
-    <div class="row justify-content-end">
-        <div class="col-6">
-        </div>
-    </div>
     <div class="row justify-content-center">
         <div class="col-12 col-md-10 col-lg-8 report-page-column">
 
@@ -81,8 +77,8 @@ if ($userYangSedangLogin > 0) {
                         <h6 class="text-white text-capitalize ps-3">Laporan Transaksi</h6>
                     </div>
                 </div>
-                <div class="card-body px-2 pb-2">
-                    <div class="report-form-brand mx-3 mb-4">
+                <div class="card-body px-3 px-sm-4 pb-3">
+                    <div class="report-form-brand mb-4">
                         <?php if ($hasReportLogo) { ?>
                             <img src="<?= htmlspecialchars($reportLogoPath, ENT_QUOTES, 'UTF-8') ?>" alt="CashFlow Control" class="report-form-logo">
                         <?php } ?>
@@ -91,12 +87,12 @@ if ($userYangSedangLogin > 0) {
                             <p class="report-form-subtitle mb-0">Laporan transaksi pribadi</p>
                         </div>
                     </div>
-                    <form method="POST" action="tcpdf/examples/laprekap.php" target="_blank" id="formLaporan">
+                    <form method="POST" action="reports/laprekap.php" target="_blank" id="formLaporan">
                         <?= csrf_input() ?>
                         <input type="hidden" name="output" id="output" value="print">
-                        <div class="row">
-                            <div class="col-sm-6 text-center">Laporan Transaksi</div>
-                            <div class="col-sm-6">
+                        <div class="row g-2">
+                            <div class="col-12 col-md-6 text-start text-md-center fw-semibold fw-md-normal">Laporan Transaksi</div>
+                            <div class="col-12 col-md-6">
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" name="tabel"
                                         id="pemasukan" value="pemasukan" checked>
@@ -148,11 +144,11 @@ if ($userYangSedangLogin > 0) {
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-4">
-                            <div class="col-sm-6 text-center">
+                        <div class="row g-2 mt-4">
+                            <div class="col-12 col-md-6 text-start text-md-center fw-semibold fw-md-normal">
                                 Periode Tanggal
                             </div>
-                            <div class="col-sm-5">
+                            <div class="col-12 col-md-5">
                                 <input type="hidden" name="tanggal" id="tanggal">
                                 <div class="row g-2">
                                     <div class="col-12 col-lg-6">
@@ -189,11 +185,11 @@ if ($userYangSedangLogin > 0) {
                                 </small>
                             </div>
                         </div>
-                        <div class="row mt-4">
-                            <div class="col-sm-6 text-center">
+                        <div class="row g-2 mt-4">
+                            <div class="col-12 col-md-6 text-start text-md-center fw-semibold fw-md-normal">
                                 Kategori
                             </div>
-                            <div class="col-sm-5">
+                            <div class="col-12 col-md-5">
                                 <div class="input-group input-group-outline">
                                     <select class="form-control" name="id_kategori" id="id_kategori">
                                         <option value="">Semua kategori</option>
@@ -204,11 +200,11 @@ if ($userYangSedangLogin > 0) {
                                 </small>
                             </div>
                         </div>
-                        <div class="row mt-4">
-                            <div class="col-sm-6 text-center">
+                        <div class="row g-2 mt-4">
+                            <div class="col-12 col-md-6 text-start text-md-center fw-semibold fw-md-normal">
                                 Wallet
                             </div>
-                            <div class="col-sm-5">
+                            <div class="col-12 col-md-5">
                                 <div class="input-group input-group-outline">
                                     <select class="form-control" name="id_wallet" id="id_wallet">
                                         <option value="">Semua Wallet</option>
@@ -300,7 +296,7 @@ if ($userYangSedangLogin > 0) {
     $(function() {
         var start = moment().subtract(29, 'days');
         var end = moment();
-        var kategoriOptions = <?= json_encode($kategoriOptions, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+        var kategoriOptions = <?= json_encode($kategoriOptions, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;
 
         function syncDateRangeInput() {
             var tanggalAwal = $('#tanggal_awal').val();

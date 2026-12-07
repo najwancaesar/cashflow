@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . "/includes/session_init.php";
+cashflow_start_session();
 include_once "includes/sweetalert_helper.php";
 include_once "includes/csrf_helper.php";
 if (isset($_SESSION['nama'])) {
@@ -114,15 +115,30 @@ if (isset($_POST['kirim'])) {
     include "includes/koneksi.php";
     include "includes/avatar_helper.php";
     include_once "includes/activity_log_helper.php";
+    include_once "includes/login_rate_limit_helper.php";
 
     $username = trim($_POST['username'] ?? '');
     $password = (string) ($_POST['password'] ?? '');
+    $clientIp = cashflow_login_client_ip();
+
+    $rateStatus = cashflow_login_check_rate_limit($con, $clientIp, $username);
+    if (!empty($rateStatus['blocked'])) {
+        $waitLabel = cashflow_format_wait_duration($rateStatus['remaining_seconds'] ?? 600);
+        $rateMessageJson = json_encode(
+            "Terlalu banyak percobaan login gagal. Silakan coba lagi dalam {$waitLabel}.",
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE
+        );
+        echo "<script>Swal.fire({icon:'warning',title:'Login sementara dibatasi',text:{$rateMessageJson}});</script>";
+        exit;
+    }
 
     $activeStatus = '1';
     $stmt = $con->prepare("SELECT * FROM user WHERE username = ? AND is_active = ? LIMIT 1");
     $stmt->bind_param("ss", $username, $activeStatus);
     $stmt->execute();
     $result = $stmt->get_result();
+
+    $authSuccess = false;
 
     if ($result && $result->num_rows > 0) {
         $sesi = $result->fetch_assoc();
@@ -136,6 +152,9 @@ if (isset($_POST['kirim'])) {
         }
 
         if ($passwordValid) {
+            $authSuccess = true;
+            cashflow_login_clear_attempts($con, $clientIp, $username);
+
             if ($shouldUpgradePassword || password_needs_rehash($storedPassword, PASSWORD_DEFAULT)) {
                 $newHash = password_hash($password, PASSWORD_DEFAULT);
                 $updateStmt = $con->prepare("UPDATE user SET password = ? WHERE id_user = ?");
@@ -150,6 +169,7 @@ if (isset($_POST['kirim'])) {
             $activityStmt->close();
 
             session_regenerate_id(true);
+            unset($_SESSION['csrf_token']);
             $_SESSION['username'] = $sesi['username'];
             $_SESSION['nama'] = $sesi['nama'];
             $_SESSION['id_user'] = $sesi['id_user'];
@@ -168,11 +188,21 @@ if (isset($_POST['kirim'])) {
             record_activity($con, 'auth', 'login_success', 'Login berhasil.', (int) $sesi['id_user'], $_SESSION['role']);
 
             echo "<script>window.location.href='main.php?module=home';</script>";
+        }
+    }
+
+    if (!$authSuccess) {
+        $failState = cashflow_login_record_failure($con, $clientIp, $username);
+        if (!empty($failState['blocked'])) {
+            $waitLabel = cashflow_format_wait_duration($failState['remaining_seconds'] ?? 600);
+            $rateMessageJson = json_encode(
+                "Terlalu banyak percobaan login gagal. Silakan coba lagi dalam {$waitLabel}.",
+                JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE
+            );
+            echo "<script>Swal.fire({icon:'warning',title:'Login sementara dibatasi',text:{$rateMessageJson}});</script>";
         } else {
             echo "<script>Swal.fire({icon:'error',title:'Login gagal',text:'Username atau password salah.'});</script>";
         }
-    } else {
-        echo "<script>Swal.fire({icon:'error',title:'Login gagal',text:'Username atau password salah.'});</script>";
     }
 
     $stmt->close();

@@ -216,7 +216,7 @@ if ($tableExists) {
                         <div class="px-4 pt-3">
                             <form id="auditLogFilterForm" method="GET" action="main.php" class="audit-log-filter-panel">
                                 <input type="hidden" name="module" value="audit_log">
-                                <div class="audit-log-filter-grid">
+                                <div class="cf-filter-grid cf-filter-grid--5 audit-log-filter-grid">
                                     <div class="audit-log-filter-field">
                                         <label for="tanggal_awal">Tanggal Awal</label>
                                         <div class="audit-log-control-wrap date-wrap">
@@ -271,7 +271,7 @@ if ($tableExists) {
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="audit-log-filter-actions">
+                                    <div class="cf-filter-actions audit-log-filter-actions">
                                         <button type="submit" form="auditLogFilterForm" class="btn btn-info mb-0">Filter</button>
                                         <a href="main.php?module=audit_log" class="btn btn-outline-secondary mb-0">Reset</a>
                                     </div>
@@ -284,8 +284,8 @@ if ($tableExists) {
                                     <p class="text-sm font-weight-bold mb-1">Cleanup Audit Log</p>
                                     <p class="text-xs text-secondary mb-0">Hapus log lama secara manual. Log baru untuk aksi cleanup akan tetap dicatat.</p>
                                 </div>
-                                <div class="d-flex gap-2 flex-wrap">
-                                    <form id="auditLogCleanup30Form" action="actions/aksi_audit_log.php?act=cleanup" method="post" class="d-inline">
+                                <div class="d-flex gap-2 flex-wrap cashflow-audit-cleanup-actions">
+                                    <form id="auditLogCleanup30Form" action="actions/aksi_audit_log.php?act=cleanup" method="post" class="m-0 cashflow-cleanup-form">
                                         <?= csrf_input() ?>
                                         <input type="hidden" name="older_than_days" value="30">
                                         <button type="submit"
@@ -299,7 +299,7 @@ if ($tableExists) {
                                             Hapus &gt; 30 hari
                                         </button>
                                     </form>
-                                    <form id="auditLogCleanup90Form" action="actions/aksi_audit_log.php?act=cleanup" method="post" class="d-inline">
+                                    <form id="auditLogCleanup90Form" action="actions/aksi_audit_log.php?act=cleanup" method="post" class="m-0 cashflow-cleanup-form">
                                         <?= csrf_input() ?>
                                         <input type="hidden" name="older_than_days" value="90">
                                         <button type="submit"
@@ -313,7 +313,7 @@ if ($tableExists) {
                                             Hapus &gt; 90 hari
                                         </button>
                                     </form>
-                                    <form id="auditLogCleanup180Form" action="actions/aksi_audit_log.php?act=cleanup" method="post" class="d-inline">
+                                    <form id="auditLogCleanup180Form" action="actions/aksi_audit_log.php?act=cleanup" method="post" class="m-0 cashflow-cleanup-form">
                                         <?= csrf_input() ?>
                                         <input type="hidden" name="older_than_days" value="180">
                                         <button type="submit"
@@ -370,7 +370,7 @@ if ($tableExists) {
                                                 <p class="text-xs text-secondary mb-0"><?= htmlspecialchars(audit_log_format_datetime($row['created_at']), ENT_QUOTES, 'UTF-8') ?></p>
                                             </td>
                                             <td>
-                                                <p class="text-xs font-weight-bold mb-0"><?= htmlspecialchars($userLabel, ENT_QUOTES, 'UTF-8') ?></p>
+                                                <p class="text-xs font-weight-bold mb-0 cashflow-long-text"><?= htmlspecialchars($userLabel, ENT_QUOTES, 'UTF-8') ?></p>
                                             </td>
                                             <td>
                                                 <span class="badge badge-sm <?= ($row['role'] ?? '') === 'admin' ? 'bg-gradient-dark' : 'bg-gradient-info' ?>">
@@ -378,16 +378,16 @@ if ($tableExists) {
                                                 </span>
                                             </td>
                                             <td>
-                                                <p class="text-xs text-secondary mb-0"><?= htmlspecialchars($row['module'] ?? '-', ENT_QUOTES, 'UTF-8') ?></p>
+                                                <p class="text-xs text-secondary mb-0 cashflow-long-text"><?= htmlspecialchars($row['module'] ?? '-', ENT_QUOTES, 'UTF-8') ?></p>
                                             </td>
                                             <td>
-                                                <p class="text-xs font-weight-bold mb-0"><?= htmlspecialchars($row['aksi'] ?? '-', ENT_QUOTES, 'UTF-8') ?></p>
+                                                <p class="text-xs font-weight-bold mb-0 cashflow-long-text"><?= htmlspecialchars($row['aksi'] ?? '-', ENT_QUOTES, 'UTF-8') ?></p>
                                             </td>
                                             <td class="cashflow-long-text-col">
                                                 <p class="text-xs text-secondary mb-0 cashflow-long-text"><?= htmlspecialchars($row['deskripsi'] ?: '-', ENT_QUOTES, 'UTF-8') ?></p>
                                             </td>
                                             <td>
-                                                <p class="text-xs text-secondary mb-0"><?= htmlspecialchars($row['ip_address'] ?: '-', ENT_QUOTES, 'UTF-8') ?></p>
+                                                <p class="text-xs text-secondary mb-0 cashflow-long-text"><?= htmlspecialchars($row['ip_address'] ?: '-', ENT_QUOTES, 'UTF-8') ?></p>
                                             </td>
                                         </tr>
                                     <?php } ?>

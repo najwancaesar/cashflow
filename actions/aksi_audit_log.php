@@ -1,9 +1,11 @@
 <?php
-session_start();
+require_once __DIR__ . "/../includes/session_init.php";
+cashflow_start_session();
 
 include __DIR__ . "/../includes/koneksi.php";
 include __DIR__ . "/../includes/sweetalert_helper.php";
 include_once __DIR__ . "/../includes/csrf_helper.php";
+include_once __DIR__ . "/../includes/auth_helper.php";
 include_once __DIR__ . "/../includes/activity_log_helper.php";
 
 function audit_log_redirect()
@@ -31,9 +33,7 @@ function audit_log_fail($message)
     audit_log_redirect_with_flash('Aksi gagal', $message, 'error');
 }
 
-if (!isset($_SESSION['id_user'])) {
-    show_sweetalert_and_redirect('Login diperlukan', 'Silakan login terlebih dahulu.', 'warning', 'login.php');
-}
+cashflow_require_active_session_user($con, 'login.php');
 
 if (strtolower((string) ($_SESSION['role'] ?? '')) !== 'admin') {
     audit_log_fail('Akses audit log hanya tersedia untuk admin.');

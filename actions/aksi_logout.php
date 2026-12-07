@@ -1,7 +1,6 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . "/../includes/session_init.php";
+cashflow_start_session();
 include __DIR__ . "/../includes/koneksi.php";
 include __DIR__ . "/../includes/sweetalert_helper.php";
 include_once __DIR__ . "/../includes/csrf_helper.php";
@@ -29,16 +28,19 @@ if (ini_get('session.use_cookies')) {
     setcookie(
         session_name(),
         '',
-        time() - 42000,
-        $params['path'],
-        $params['domain'],
-        $params['secure'],
-        $params['httponly']
+        [
+            'expires' => time() - 42000,
+            'path' => $params['path'] ?: '/',
+            'domain' => $params['domain'] ?? '',
+            'secure' => (bool) ($params['secure'] ?? cashflow_is_https_request()),
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]
     );
 }
 
 session_write_close();
 session_id('');
-session_start();
+cashflow_start_session();
 show_sweetalert_and_redirect('Sampai jumpa', 'Terima kasih sudah menggunakan CashFlow Control.', 'success', 'login.php');
 ?>

@@ -1,9 +1,20 @@
 <?php
-session_start();
+require_once __DIR__ . "/includes/session_init.php";
+cashflow_start_session();
+include_once "includes/sweetalert_helper.php";
 include_once "includes/csrf_helper.php";
+include_once "includes/auth_helper.php";
 if (isset($_SESSION['nama'])) {
     header('Location: main.php?module=home');
     exit;
+}
+if (!cashflow_is_public_registration_enabled()) {
+    show_sweetalert_and_redirect(
+        'Registrasi Ditutup',
+        'Pendaftaran akun publik saat ini dinonaktifkan. Silakan hubungi administrator.',
+        'info',
+        'login.php'
+    );
 }
 ?>
 <!doctype html>
@@ -171,7 +182,7 @@ if (isset($_POST['kirim'])) {
     }
 
     if ($validationMessage !== '') {
-        $validationJson = json_encode($validationMessage, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $validationJson = json_encode($validationMessage, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
         echo "<script>Swal.fire({icon:'warning',title:'Data tidak valid',text:{$validationJson}});</script>";
         exit;
     }

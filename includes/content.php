@@ -23,7 +23,7 @@ $adminOnlyModules = ['pengguna', 'audit_log'];
 $userOnlyModules = ['wallet', 'transfer_wallet', 'saving_goal', 'recurring', 'kalender_keuangan', 'kategori', 'pemasukan', 'pengeluaran', 'hutang', 'piutang', 'laporan'];
 
 // Jika session nama tidak ada, arahkan ke login
-if (!isset($_SESSION['nama'])) {
+if (!isset($_SESSION['nama']) || (int) ($_SESSION['id_user'] ?? 0) <= 0) {
     echo "<script>window.location.href='./';</script>";
     exit;
 }
@@ -32,40 +32,14 @@ if (!isset($_SESSION['nama'])) {
 $role = strtolower((string) ($_SESSION['role'] ?? ''));
 $isAdmin = $role === 'admin';
 
-// Cek apakah module valid
+// Cek apakah module valid (otorisasi utama sudah ditangani di main.php sebelum output HTML)
 $module = $_GET['module'] ?? 'home';
 if (in_array($module, $adminOnlyModules, true) && !$isAdmin) {
-    echo "<script>
-        document.addEventListener('DOMContentLoaded', function () {
-            if (typeof Swal !== 'undefined') {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Akses ditolak',
-                    text: 'Modul pengguna hanya bisa diakses oleh admin.'
-                }).then(function () {
-                    window.location.href = 'main.php?module=home';
-                });
-            } else {
-                window.location.href = 'main.php?module=home';
-            }
-        });
-    </script>";
+    echo "<script>window.location.href = 'main.php?module=home';</script>";
+    exit;
 } elseif (in_array($module, $userOnlyModules, true) && $isAdmin) {
-    echo "<script>
-        document.addEventListener('DOMContentLoaded', function () {
-            if (typeof Swal !== 'undefined') {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Akses dibatasi',
-                    text: 'Admin hanya dapat memantau sistem dan mengelola user.'
-                }).then(function () {
-                    window.location.href = 'main.php?module=home';
-                });
-            } else {
-                window.location.href = 'main.php?module=home';
-            }
-        });
-    </script>";
+    echo "<script>window.location.href = 'main.php?module=home';</script>";
+    exit;
 } elseif (array_key_exists($module, $allowedModules)) {
     include $allowedModules[$module];
 } else {
