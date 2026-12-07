@@ -98,9 +98,9 @@ while ($row = mysqli_fetch_assoc($userResult)) {
             <div class="col-12">
                 <div class="card">
                     <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
-                        <div class="bg-gradient-info shadow-info border-radius-lg pt-4 pb-3 d-flex justify-content-between align-items-center">
-                            <h6 class="text-white text-capitalize ps-3 mb-0">Detail User</h6>
-                            <a href="main.php?module=pengguna" class="btn btn-sm btn-light me-3 mb-0">Tutup Detail</a>
+                        <div class="bg-gradient-info shadow-info border-radius-lg pt-4 pb-3 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <h6 class="text-white text-capitalize mb-0">Detail User</h6>
+                            <a href="main.php?module=pengguna" class="btn btn-sm btn-light mb-0">Tutup Detail</a>
                         </div>
                     </div>
                     <div class="card-body p-4">
@@ -130,38 +130,38 @@ while ($row = mysqli_fetch_assoc($userResult)) {
                                 </ul>
                             </div>
                         </div>
-                        <div class="row mt-4">
-                            <div class="col-md-2 col-6 mb-3">
+                        <div class="row mt-4 g-3">
+                            <div class="col-6 col-sm-4 col-md-2">
                                 <div class="border rounded p-3 h-100">
                                     <p class="text-xs text-secondary mb-1">Kategori</p>
                                     <h6 class="mb-0"><?= number_format((float) ($detailSummary['kategori'] ?? 0)) ?></h6>
                                 </div>
                             </div>
-                            <div class="col-md-2 col-6 mb-3">
+                            <div class="col-6 col-sm-4 col-md-2">
                                 <div class="border rounded p-3 h-100">
                                     <p class="text-xs text-secondary mb-1">Pemasukan</p>
                                     <h6 class="mb-0"><?= number_format((float) ($detailSummary['pemasukan'] ?? 0)) ?></h6>
                                 </div>
                             </div>
-                            <div class="col-md-2 col-6 mb-3">
+                            <div class="col-6 col-sm-4 col-md-2">
                                 <div class="border rounded p-3 h-100">
                                     <p class="text-xs text-secondary mb-1">Pengeluaran</p>
                                     <h6 class="mb-0"><?= number_format((float) ($detailSummary['pengeluaran'] ?? 0)) ?></h6>
                                 </div>
                             </div>
-                            <div class="col-md-2 col-6 mb-3">
+                            <div class="col-6 col-sm-4 col-md-2">
                                 <div class="border rounded p-3 h-100">
                                     <p class="text-xs text-secondary mb-1">Utang</p>
                                     <h6 class="mb-0"><?= number_format((float) ($detailSummary['hutang'] ?? 0)) ?></h6>
                                 </div>
                             </div>
-                            <div class="col-md-2 col-6 mb-3">
+                            <div class="col-6 col-sm-4 col-md-2">
                                 <div class="border rounded p-3 h-100">
                                     <p class="text-xs text-secondary mb-1">Piutang</p>
                                     <h6 class="mb-0"><?= number_format((float) ($detailSummary['piutang'] ?? 0)) ?></h6>
                                 </div>
                             </div>
-                            <div class="col-md-2 col-6 mb-3">
+                            <div class="col-6 col-sm-4 col-md-2">
                                 <div class="border rounded p-3 h-100">
                                     <p class="text-xs text-secondary mb-1">Status Akun</p>
                                     <h6 class="mb-0"><?= ($detailUser['is_active'] ?? '1') === '1' ? 'Aktif' : 'Nonaktif' ?></h6>
@@ -183,8 +183,8 @@ while ($row = mysqli_fetch_assoc($userResult)) {
                     </div>
                 </div>
                 <div class="card-body px-0 pb-2">
-                    <div class="text-end me-3">
-                        <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
+                    <div class="cashflow-table-page-actions">
+                        <button type="button" class="btn btn-secondary mb-0" data-bs-toggle="modal"
                             data-bs-target="#modalTambah">
                             <i class="fa fa-plus-circle" aria-hidden="true"></i> Tambah Pengguna
                         </button>
@@ -335,50 +335,44 @@ while ($row = mysqli_fetch_assoc($userResult)) {
                     </div>
                 </div>
                 <div class="modal-body">
-                    <div class="row">
-                        <div class="col">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Nama</label>
                             <div class="input-group input-group-outline">
                                 <input type="text" name="nama" maxlength="50" class="form-control" required>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Username</label>
                             <div class="input-group input-group-outline">
                                 <input type="text" name="username" maxlength="20" class="form-control" required>
                             </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Password</label>
                             <div class="input-group input-group-outline">
                                 <input type="password" name="password" class="form-control" required>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Konfirmasi Password</label>
                             <div class="input-group input-group-outline">
                                 <input type="password" name="konfirmasi_password" class="form-control" required>
                             </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <div class="col">
-                            <label>Email</label>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Email</label>
                             <div class="input-group input-group-outline">
                                 <input type="email" name="email" required class="form-control">
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">No Telp</label>
                             <div class="input-group input-group-outline">
                                 <input type="text" maxlength="13" name="no_telp" class="form-control" required>
                             </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Role</label>
                             <div class="input-group input-group-outline">
                                 <select name="role" class="form-control" required>
@@ -387,7 +381,7 @@ while ($row = mysqli_fetch_assoc($userResult)) {
                                 </select>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Status</label>
                             <div class="input-group input-group-outline">
                                 <select name="is_active" class="form-control" required>
@@ -421,36 +415,32 @@ while ($row = mysqli_fetch_assoc($userResult)) {
                     </div>
                 </div>
                 <div class="modal-body">
-                    <div class="row">
-                        <div class="col">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Nama</label>
                             <div class="input-group input-group-outline">
                                 <input type="text" name="nama" id="edit_nama" maxlength="50" class="form-control" required>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Username</label>
                             <div class="input-group input-group-outline">
                                 <input type="text" name="username" id="edit_username" maxlength="20" class="form-control" required>
                             </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <div class="col">
-                            <label>Email</label>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label">Email</label>
                             <div class="input-group input-group-outline">
                                 <input type="email" name="email" id="edit_email" required class="form-control">
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">No Telp</label>
                             <div class="input-group input-group-outline">
                                 <input type="text" maxlength="13" name="no_telp" id="edit_no_telp" class="form-control" required>
                             </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Role</label>
                             <div class="input-group input-group-outline">
                                 <select name="role" id="edit_role" class="form-control" required>
@@ -459,7 +449,7 @@ while ($row = mysqli_fetch_assoc($userResult)) {
                                 </select>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label">Status</label>
                             <div class="input-group input-group-outline">
                                 <select name="is_active" id="edit_is_active" class="form-control" required>
@@ -481,7 +471,7 @@ while ($row = mysqli_fetch_assoc($userResult)) {
 
 <div class="modal fade" id="modalResetPasswordUser" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content">
             <form action="actions/aksi_user.php?act=r" method="post">
                 <?= csrf_input() ?>
@@ -493,17 +483,19 @@ while ($row = mysqli_fetch_assoc($userResult)) {
                     </div>
                 </div>
                 <div class="modal-body">
-                    <p class="text-sm text-secondary" id="reset_user_name">Atur password baru untuk user terpilih.</p>
-                    <div class="row my-3">
-                        <label class="form-label">Password Baru</label>
-                        <div class="input-group input-group-outline">
-                            <input type="password" name="password_baru" class="form-control" required>
+                    <p class="text-sm text-secondary mb-3" id="reset_user_name">Atur password baru untuk user terpilih.</p>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Password Baru</label>
+                            <div class="input-group input-group-outline">
+                                <input type="password" name="password_baru" class="form-control" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row my-3">
-                        <label class="form-label">Konfirmasi Password</label>
-                        <div class="input-group input-group-outline">
-                            <input type="password" name="konfirmasi_password" class="form-control" required>
+                        <div class="col-12">
+                            <label class="form-label">Konfirmasi Password</label>
+                            <div class="input-group input-group-outline">
+                                <input type="password" name="konfirmasi_password" class="form-control" required>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -533,5 +525,6 @@ $(document).ready(function() {
         order: [[4, 'desc']],
         dom: '<"cashflow-datatable-top"l<"input-group input-group-outline"f>>rt<"cashflow-datatable-bottom"ip><"clear">'
     });
+    $('.cashflow-table-page-actions').appendTo('.cashflow-datatable-top');
 });
 </script>

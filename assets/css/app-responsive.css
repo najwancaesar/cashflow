@@ -1590,6 +1590,23 @@ table.dataTable thead th.action-col {
     .app-main-content .chart {
         min-height: 230px;
     }
+
+    .app-main-content .dashboard-stat-card .card-header {
+        padding-bottom: 0.7rem;
+    }
+
+    .app-main-content .dashboard-stat-card .icon.icon-shape {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+
+    .app-main-content .dashboard-stat-card h4 {
+        font-size: 1.02rem;
+    }
+
+    .app-main-content .dashboard-stat-card h5 {
+        font-size: 0.98rem;
+    }
 }
 
 @media (max-width: 767.98px) {
@@ -3191,10 +3208,27 @@ table.dataTable thead th.action-col {
     gap: 0.5rem;
 }
 
+@media (min-width: 576px) {
+    .app-main-content .cashflow-goal-progress-cell {
+        min-width: 165px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .app-main-content .cashflow-goal-progress-wrap {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
 @media (max-width: 1199.98px) {
     .cf-kpi-grid,
     .cf-kpi-grid--3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cf-kpi-grid--3 > :last-child {
+        grid-column: 1 / -1;
     }
 
     .cf-filter-grid {
@@ -3212,6 +3246,10 @@ table.dataTable thead th.action-col {
     .cf-kpi-grid--2,
     .cf-filter-grid {
         grid-template-columns: 1fr;
+    }
+
+    .cf-kpi-grid--3 > :last-child {
+        grid-column: auto;
     }
 
     .cf-filter-grid .cf-filter-actions {

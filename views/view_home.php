@@ -1210,129 +1210,6 @@ $insight_rasio_sentence = $insight_rasio_pengeluaran !== null
     : 'Belum ada pemasukan selesai bulan ini, sehingga rasio belum bisa dihitung.';
 
 ?>
-<style>
-.dashboard-stat-card {
-    height: 100%;
-}
-
-.dashboard-stat-card .card-header {
-    padding: 1rem 1rem 0.75rem;
-    min-height: auto;
-    position: relative;
-}
-
-.dashboard-stat-card .icon.icon-shape {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.85rem !important;
-    margin-top: -1rem !important;
-}
-
-.dashboard-stat-card .icon.icon-shape i {
-    font-size: 1.1rem;
-}
-
-.dashboard-stat-card .text-end.pt-1 {
-    padding-top: 0.2rem !important;
-}
-
-.dashboard-stat-card .text-sm {
-    font-size: 0.76rem !important;
-    line-height: 1.3;
-}
-
-.dashboard-stat-card h4 {
-    margin-top: 0.2rem;
-    margin-bottom: 0;
-    font-size: 1.08rem;
-    line-height: 1.25;
-}
-
-.dashboard-stat-card h5 {
-    margin-top: 0.25rem;
-    margin-bottom: 0;
-    font-size: 1rem;
-    line-height: 1.3;
-}
-
-.dashboard-stat-card .card-footer {
-    padding: 0.65rem 1rem 0.9rem;
-}
-
-.dashboard-stat-card .card-footer p {
-    margin-bottom: 0;
-    line-height: 1.4;
-}
-
-@media (min-width: 1200px) {
-    .dashboard-stat-card h4 {
-        font-size: 1.14rem;
-    }
-
-    .dashboard-stat-card h5 {
-        font-size: 1.02rem;
-    }
-}
-
-@media (max-width: 991.98px) {
-    .dashboard-stat-card .card-header {
-        padding-bottom: 0.7rem;
-    }
-
-    .dashboard-stat-card .icon.icon-shape {
-        width: 2.6rem;
-        height: 2.6rem;
-    }
-
-    .dashboard-stat-card h4 {
-        font-size: 1.02rem;
-    }
-
-    .dashboard-stat-card h5 {
-        font-size: 0.98rem;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .dashboard-stat-card .card-header {
-        padding: 0.95rem 0.95rem 0.7rem;
-    }
-
-    .dashboard-stat-card .icon.icon-shape {
-        width: 2.45rem;
-        height: 2.45rem;
-        margin-top: -0.9rem !important;
-    }
-
-    .dashboard-stat-card .icon.icon-shape i {
-        font-size: 1rem;
-    }
-
-    .dashboard-stat-card .text-sm {
-        font-size: 0.74rem !important;
-    }
-
-    .dashboard-stat-card h4 {
-        font-size: 0.98rem;
-    }
-
-    .dashboard-stat-card h5 {
-        font-size: 0.94rem;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .dashboard-stat-card .card-header {
-        padding-right: 0.85rem;
-        padding-left: 0.85rem;
-    }
-
-    .dashboard-stat-card .card-footer {
-        padding-right: 0.85rem;
-        padding-left: 0.85rem;
-    }
-}
-</style>
 
 <div class="container-fluid py-4">
     <div class="row">
@@ -1579,8 +1456,8 @@ $insight_rasio_sentence = $insight_rasio_pengeluaran !== null
                             </div>
                         </div>
 
-                        <div class="table-responsive mt-4">
-                            <table class="table align-items-center mb-0">
+                        <div class="table-responsive cf-table-inner-scroll cashflow-table-scroll mt-4" role="region" aria-label="Saldo Wallet" tabindex="0">
+                            <table class="table align-items-center mb-0 cashflow-table-lg" data-skip-responsive="true">
                                 <thead>
                                     <tr>
                                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Wallet</th>
@@ -2361,10 +2238,9 @@ $insight_rasio_sentence = $insight_rasio_pengeluaran !== null
         </div>
     </div>
 
-    <div class="row mt-4">
-    </div>
-    <div class="row mb-4">
-        <div class="card my-4">
+    <div class="row mt-4 mb-4">
+        <div class="col-12">
+            <div class="card my-4">
             <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
                 <div class="bg-gradient-info shadow-info border-radius-lg pt-4 pb-3">
                     <h6 class="text-white text-capitalize ps-3">Pemasukan Terbaru</h6>
@@ -2486,9 +2362,11 @@ $insight_rasio_sentence = $insight_rasio_pengeluaran !== null
                 </div>
             </div>
         </div>
+        </div>
     </div>
     <div class="row mb-4">
-        <div class="card my-4">
+        <div class="col-12">
+            <div class="card my-4">
             <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
                 <div class="bg-gradient-info shadow-info border-radius-lg pt-4 pb-3">
                     <h6 class="text-white text-capitalize ps-3">Pengeluaran Terbaru</h6>
@@ -2609,6 +2487,7 @@ $insight_rasio_sentence = $insight_rasio_pengeluaran !== null
                     <?php } ?>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </div>
