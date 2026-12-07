@@ -1,6 +1,7 @@
 /* Responsive layer for the internal dashboard pages. */
 html {
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 /* Financial calendar and read-only reminders */
@@ -256,15 +257,37 @@ html {
 
 body.g-sidenav-show {
     min-height: 100vh;
-    overflow-x: hidden;
-}
-
-.app-main-content {
+    max-width: 100%;
     overflow-x: clip;
 }
 
+.app-main-content {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 100vh;
+    max-height: none;
+    height: auto;
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+.app-main-content .container-fluid,
+.app-main-content .card,
+.app-main-content .card-body {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.app-main-content .row > * {
+    min-width: 0;
+}
+
 .app-main-content .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
+    overflow-y: clip;
     -webkit-overflow-scrolling: touch;
 }
 
@@ -568,9 +591,10 @@ table.dataTable thead th.action-col {
     }
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 767.98px) {
     .cashflow-toolbar-panel {
         flex-direction: column;
+        align-items: stretch;
         margin-right: 1rem;
         margin-left: 1rem;
         padding: 0.85rem;
@@ -584,7 +608,7 @@ table.dataTable thead th.action-col {
     .cashflow-toolbar-panel .dataTables_filter,
     .cashflow-toolbar-panel .btn {
         width: 100%;
-        max-width: none;
+        max-width: 100%;
     }
 
     .cashflow-toolbar-group,
@@ -592,7 +616,9 @@ table.dataTable thead th.action-col {
         flex-direction: column;
         align-items: stretch;
     }
+}
 
+@media (max-width: 575.98px) {
     .cashflow-action-col {
         min-width: 75px;
     }
@@ -728,6 +754,7 @@ table.dataTable thead th.action-col {
 }
 
 .app-main-content .dashboard-stat-card {
+    height: 100%;
     overflow: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -740,7 +767,20 @@ table.dataTable thead th.action-col {
 }
 
 .app-main-content .dashboard-stat-card .card-header {
+    position: relative;
     min-height: 76px;
+    padding: 1rem 1rem 0.75rem;
+}
+
+.app-main-content .dashboard-stat-card .icon.icon-shape {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.85rem !important;
+    margin-top: -1rem !important;
+}
+
+.app-main-content .dashboard-stat-card .icon.icon-shape i {
+    font-size: 1.1rem;
 }
 
 .app-main-content .dashboard-stat-card .card-header .text-end.pt-1 {
@@ -748,17 +788,48 @@ table.dataTable thead th.action-col {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding-top: 0.2rem !important;
     padding-left: 3.5rem;
 }
 
 .app-main-content .dashboard-stat-card h4,
 .app-main-content .dashboard-stat-card h5 {
+    margin-top: 0.2rem;
+    margin-bottom: 0;
     line-height: 1.25;
     overflow-wrap: anywhere;
 }
 
+.app-main-content .dashboard-stat-card h4 {
+    font-size: 1.08rem;
+}
+
+.app-main-content .dashboard-stat-card h5 {
+    font-size: 1rem;
+}
+
 .app-main-content .dashboard-stat-card .text-sm {
+    font-size: 0.76rem !important;
     line-height: 1.35;
+}
+
+.app-main-content .dashboard-stat-card .card-footer {
+    padding: 0.65rem 1rem 0.9rem;
+}
+
+.app-main-content .dashboard-stat-card .card-footer p {
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+@media (min-width: 1200px) {
+    .app-main-content .dashboard-stat-card h4 {
+        font-size: 1.14rem;
+    }
+
+    .app-main-content .dashboard-stat-card h5 {
+        font-size: 1.02rem;
+    }
 }
 
 
@@ -963,8 +1034,9 @@ table.dataTable thead th.action-col {
 }
 
 .cashflow-table-scroll {
-    width: auto;
+    width: 100%;
     max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
     /* overflow-y: visible tidak valid berdampingan dengan overflow-x: auto (CSS spec
        akan upgrade otomatis ke overflow-y: auto), sehingga menyebabkan scrollbar
@@ -973,6 +1045,10 @@ table.dataTable thead th.action-col {
        tanpa memotong konten yang melampaui batas (mis. dropdown menu Bootstrap). */
     overflow-y: clip;
     -webkit-overflow-scrolling: touch;
+}
+
+.cashflow-table-scroll:has(> .dataTables_wrapper) {
+    overflow-x: clip;
 }
 
 .cashflow-long-text-col {
@@ -1303,6 +1379,8 @@ table.dataTable thead th.action-col {
 @media (max-width: 1199.98px) {
     body.g-sidenav-show .app-main-content {
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
         margin-left: 0 !important;
         padding-top: 4.35rem !important;
         border-radius: 0 !important;
@@ -1518,16 +1596,22 @@ table.dataTable thead th.action-col {
     .navbar-main .container-fluid {
         padding-right: 0.75rem !important;
         padding-left: 0.75rem !important;
-        gap: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .navbar-main nav[aria-label="breadcrumb"] {
+        min-width: 0;
+        flex: 1 1 auto;
     }
 
     .navbar-main .breadcrumb {
         margin-bottom: 0.15rem;
+        margin-right: 0.5rem !important;
         white-space: normal;
     }
 
     .navbar-main h6 {
-        max-width: 58vw;
+        max-width: 100%;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -1644,9 +1728,12 @@ table.dataTable thead th.action-col {
     }
 
     .app-main-content div.dataTables_wrapper .dataTables_filter .input-group,
+    .app-main-content div.dataTables_wrapper .input-group.input-group-outline,
+    .app-main-content div.dataTables_wrapper .dataTables_filter,
     .app-main-content div.dataTables_wrapper .dataTables_filter input,
     .app-main-content div.dataTables_wrapper .dataTables_length select {
         width: 100% !important;
+        max-width: 100%;
         margin-left: 0 !important;
     }
 
@@ -2160,9 +2247,14 @@ table.dataTable thead th.action-col {
     }
 
     .app-main-content .cashflow-responsive-table {
+        width: 100% !important;
         min-width: 0 !important;
         border-collapse: separate;
         border-spacing: 0;
+    }
+
+    .app-main-content .cf-table-inner-scroll:has(> .cashflow-responsive-table) {
+        overflow-x: clip;
     }
 
     .app-main-content .cashflow-responsive-table thead {
@@ -2590,7 +2682,8 @@ table.dataTable thead th.action-col {
     line-height: 1.4;
 }
 
-.table-responsive:has(.cashflow-row-action-dropdown.show) {
+.table-responsive:has(.cashflow-row-action-dropdown.show),
+.cf-table-inner-scroll:has(.cashflow-row-action-dropdown.show) {
     overflow: visible;
 }
 
@@ -2913,20 +3006,48 @@ table.dataTable thead th.action-col {
 }
 
 /* ============================================================
-   Cashflow DataTable Toolbar — Show entries | Search | Tombol Aksi
-   SATU-SATUNYA blok CSS untuk .cashflow-datatable-top.
+   Cashflow DataTable Toolbar & Inner Scroll Isolation
+   SATU-SATUNYA blok CSS untuk .cashflow-datatable-top & .cf-table-inner-scroll.
    Jangan tambah blok override lain di tempat lain untuk selector ini.
    ============================================================ */
-/* Pastikan wrapper Datatables merenggang mengikuti tabel jika tabel lebih lebar (scroll horizontal),
-   sehingga toolbar atas dan bawah ikut sejajar lebarnya dengan tabel. */
+/* Kunci .dataTables_wrapper pada 100% container agar toolbar atas dan pagination
+   tidak ikut tergeser saat tabel di dalamnya membutuhkan scroll horizontal. */
 .cashflow-table-scroll .dataTables_wrapper {
-    min-width: 100%;
-    width: max-content;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.cf-table-inner-scroll {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: clip;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.42) transparent;
+}
+
+.cf-table-inner-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.cf-table-inner-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(100, 116, 139, 0.38);
+}
+
+.cf-table-inner-scroll > .table {
+    margin-bottom: 0;
 }
 
 .cashflow-datatable-top {
     display: flex;
     flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
     align-items: center;
     gap: 0.75rem 1rem;
 }
@@ -2956,12 +3077,13 @@ table.dataTable thead th.action-col {
     order: 2;
     flex: 1 1 240px;
     width: auto;
-    max-width: none;
+    max-width: 100%;
     margin: 0;
 }
 
 .cashflow-datatable-top .dataTables_filter {
     width: 100%;
+    max-width: 100%;
     margin: 0;
 }
 
@@ -2976,6 +3098,7 @@ table.dataTable thead th.action-col {
 .cashflow-datatable-top .dataTables_filter input {
     flex: 1 1 auto;
     width: 100% !important;
+    min-width: 0;
     min-height: 42px;
     margin-left: 0 !important;
     border: 1px solid rgba(123, 128, 154, 0.32);
@@ -2988,7 +3111,18 @@ table.dataTable thead th.action-col {
     margin: 0;
 }
 
-@media (max-width: 575.98px) {
+.cashflow-datatable-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-top: 0.85rem;
+}
+
+@media (max-width: 767.98px) {
     .cashflow-datatable-top {
         flex-direction: column;
         align-items: stretch;
@@ -2996,13 +3130,97 @@ table.dataTable thead th.action-col {
 
     .cashflow-datatable-top .dataTables_length,
     .cashflow-datatable-top .input-group.input-group-outline,
+    .cashflow-datatable-top .dataTables_filter,
     .cashflow-datatable-top .cashflow-table-page-actions {
         flex: 1 1 100%;
         width: 100%;
+        max-width: 100%;
     }
 
     .cashflow-datatable-top .cashflow-table-page-actions .btn,
     .cashflow-datatable-top .add-transaction-btn {
+        width: 100%;
+    }
+
+    .cashflow-datatable-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ============================================================
+   Reusable Responsive Layout Helpers (siap digunakan Phase 3)
+   ============================================================ */
+.cf-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 100%;
+}
+
+.cf-kpi-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cf-kpi-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cf-kpi-grid > * {
+    min-width: 0;
+}
+
+.cf-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) auto;
+    gap: 0.75rem 1rem;
+    align-items: end;
+    width: 100%;
+    max-width: 100%;
+}
+
+.cf-filter-grid > * {
+    min-width: 0;
+}
+
+.cf-filter-grid .cf-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media (max-width: 1199.98px) {
+    .cf-kpi-grid,
+    .cf-kpi-grid--3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cf-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cf-filter-grid .cf-filter-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cf-kpi-grid,
+    .cf-kpi-grid--3,
+    .cf-kpi-grid--2,
+    .cf-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cf-filter-grid .cf-filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cf-filter-grid .cf-filter-actions .btn,
+    .cf-filter-grid .cf-filter-actions a {
         width: 100%;
     }
 }

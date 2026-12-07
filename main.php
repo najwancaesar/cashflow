@@ -51,28 +51,6 @@ function cashflow_asset_version($relativePath)
     <script src="assets/vendor/daterangepicker/daterangepicker.js"></script>
     <script src="assets/vendor/datatables/datatables.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <style>
-    body.g-sidenav-show {
-        overflow-x: hidden;
-    }
-
-    .app-main-content {
-        min-height: 100vh;
-        max-height: none !important;
-        height: auto !important;
-        overflow: visible !important;
-    }
-
-    @media (min-width: 1200px) {
-        body.g-sidenav-show {
-            overflow-y: auto;
-        }
-
-        body.g-sidenav-show .app-main-content {
-            min-height: 100vh;
-        }
-    }
-    </style>
 
     <script>
     var win = navigator.platform.indexOf('Win') > -1;

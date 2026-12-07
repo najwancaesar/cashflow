@@ -1,6 +1,27 @@
 <?php
 include_once __DIR__ . "/avatar_helper.php";
 include_once __DIR__ . "/csrf_helper.php";
+
+$currentModuleKey = trim((string) ($_GET['module'] ?? 'home'));
+$moduleTitleMap = [
+    'home' => 'Dashboard',
+    'dashboard' => 'Dashboard',
+    'wallet' => 'Wallet',
+    'transfer_wallet' => 'Transfer Wallet',
+    'saving_goal' => 'Celengan Virtual',
+    'recurring' => 'Transaksi Berulang',
+    'kalender_keuangan' => 'Kalender Keuangan',
+    'kategori' => 'Kategori & Budget',
+    'pemasukan' => 'Pemasukan',
+    'pengeluaran' => 'Pengeluaran',
+    'hutang' => 'Utang',
+    'piutang' => 'Piutang',
+    'laporan' => 'Laporan Keuangan',
+    'pengguna' => 'Manajemen Pengguna',
+    'audit_log' => 'Audit Log',
+    'profile' => 'Profil Akun',
+];
+$currentModuleTitle = $moduleTitleMap[$currentModuleKey] ?? 'Dashboard';
 ?>
 <nav class="navbar navbar-main navbar-expand-lg px-0 mx-4 shadow-none border-radius-xl" id="navbarBlur"
     navbar-scroll="true">
@@ -11,7 +32,7 @@ include_once __DIR__ . "/csrf_helper.php";
                 </li>
                 <li class="breadcrumb-item text-sm text-dark active" aria-current="page">CashFlow</li>
             </ol>
-            <h6 class="font-weight-bolder mb-0"></h6>
+            <h6 class="font-weight-bolder mb-0"><?= htmlspecialchars($currentModuleTitle, ENT_QUOTES, 'UTF-8') ?></h6>
         </nav>
         <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
             <ul class="navbar-nav ms-auto justify-content-end">

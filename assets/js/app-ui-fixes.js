@@ -31,7 +31,7 @@
     }
 
     function annotateResponsiveTable(table) {
-        if (!table || table.dataset.skipResponsive === 'true' || table.classList.contains('cashflow-responsive-table')) {
+        if (!table || table.dataset.skipResponsive === 'true') {
             return;
         }
 
@@ -43,12 +43,16 @@
             return;
         }
 
-        table.classList.add('cashflow-responsive-table');
+        if (!table.classList.contains('cashflow-responsive-table')) {
+            table.classList.add('cashflow-responsive-table');
+        }
 
         Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (row) {
             Array.prototype.forEach.call(row.children, function (cell, index) {
                 if (cell.classList.contains('action-col') || cell.classList.contains('cashflow-action-col')) {
-                    cell.setAttribute('data-label', 'Aksi');
+                    if (cell.getAttribute('data-label') !== 'Aksi') {
+                        cell.setAttribute('data-label', 'Aksi');
+                    }
                     return;
                 }
 
@@ -61,6 +65,21 @@
         });
     }
 
+    function isolateDataTableScroll(table) {
+        if (!table || !table.parentNode) {
+            return;
+        }
+
+        if (table.closest('.cf-table-inner-scroll') || !table.closest('.dataTables_wrapper')) {
+            return;
+        }
+
+        var innerScroll = document.createElement('div');
+        innerScroll.className = 'cf-table-inner-scroll';
+        table.parentNode.insertBefore(innerScroll, table);
+        innerScroll.appendChild(table);
+    }
+
     function setupDataTableToolbars() {
         if (!window.jQuery) {
             return;
@@ -68,12 +87,16 @@
 
         var $ = window.jQuery;
 
-        $(document).on('init.dt', function (event, settings) {
-            annotateResponsiveTable(settings.nTable);
+        $(document).on('init.dt draw.dt', function (event, settings) {
+            if (settings && settings.nTable) {
+                isolateDataTableScroll(settings.nTable);
+                annotateResponsiveTable(settings.nTable);
+            }
         });
 
         $(function () {
             $('table.dataTable, table[id="datatable"]').each(function () {
+                isolateDataTableScroll(this);
                 annotateResponsiveTable(this);
             });
         });
@@ -81,6 +104,7 @@
 
     function setupResponsiveTables() {
         document.querySelectorAll('.app-main-content table').forEach(function (table) {
+            isolateDataTableScroll(table);
             annotateResponsiveTable(table);
         });
     }
