@@ -205,11 +205,29 @@ html {
     }
 }
 
+@media (max-width: 767.98px) {
+    .calendar-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calendar-summary-grid > :last-child {
+        grid-column: 1 / -1;
+    }
+
+    .calendar-filter-actions {
+        flex-wrap: wrap;
+    }
+}
+
 @media (max-width: 575.98px) {
     .calendar-summary-grid,
     .financial-reminder-summary,
     .calendar-filter-grid {
         grid-template-columns: 1fr;
+    }
+
+    .calendar-summary-grid > :last-child {
+        grid-column: auto;
     }
 
     .calendar-filter-actions {
@@ -2103,19 +2121,9 @@ table.dataTable thead th.action-col {
         max-width: 100%;
     }
 
-    #formLaporan .row {
-        row-gap: 0.75rem;
-    }
-
     .app-main-content .report-page-column {
         flex: 0 0 100%;
         max-width: 100%;
-    }
-
-    #formLaporan .col-sm-6,
-    #formLaporan .col-sm-5 {
-        width: 100%;
-        text-align: left !important;
     }
 
     #formLaporan .d-flex.justify-content-center {
@@ -2125,6 +2133,7 @@ table.dataTable thead th.action-col {
 
     #formLaporan .report-action {
         width: 100%;
+        min-height: 44px;
     }
 
     .app-main-content .page-header.min-height-300 {
@@ -2138,6 +2147,23 @@ table.dataTable thead th.action-col {
 }
 
 @media (max-width: 767.98px) {
+    #formLaporan .row {
+        row-gap: 0.5rem;
+    }
+
+    #formLaporan .col-sm-6,
+    #formLaporan .col-sm-5,
+    #formLaporan .col-md-6,
+    #formLaporan .col-md-5 {
+        width: 100%;
+        text-align: left !important;
+    }
+
+    #formLaporan .report-action {
+        flex: 1 1 100%;
+        min-height: 44px;
+    }
+
     .app-main-content .modal-body .row {
         margin-right: 0;
         margin-left: 0;
@@ -2636,6 +2662,7 @@ table.dataTable thead th.action-col {
     width: auto;
     align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin: 1rem 1.5rem 0;
 }
@@ -2656,6 +2683,7 @@ table.dataTable thead th.action-col {
 .cashflow-row-action-dropdown {
     position: relative;
     display: inline-flex;
+    max-width: 100%;
 }
 
 .cashflow-row-action-toggle {
@@ -2761,23 +2789,27 @@ table.dataTable thead th.action-col {
     overflow: visible !important;
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 767.98px) {
     .cashflow-feature-description,
     .cashflow-table-page-actions {
         margin-right: 1rem;
         margin-left: 1rem;
     }
 
-    .cashflow-table-page-actions,
+    .cashflow-table-page-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cashflow-table-page-actions > form,
     .cashflow-table-page-actions .btn,
     .mobile-transaction-toolbar .btn,
     .mobile-transaction-toolbar .cashflow-toolbar-group {
         width: 100%;
     }
 
-    .cashflow-table-page-actions {
-        align-items: stretch;
-        flex-direction: column;
+    .cashflow-table-page-actions > form {
+        display: block;
     }
 
     .mobile-transaction-toolbar {
@@ -2786,6 +2818,13 @@ table.dataTable thead th.action-col {
 
     .cashflow-row-action-toggle {
         min-height: 42px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cashflow-row-action-menu {
+        min-width: min(210px, calc(100vw - 3rem));
+        max-width: calc(100vw - 3rem);
     }
 }
 
@@ -3197,6 +3236,14 @@ table.dataTable thead th.action-col {
     max-width: 100%;
 }
 
+.cf-filter-grid--5 {
+    grid-template-columns: repeat(5, minmax(160px, 1fr)) auto;
+}
+
+.cf-filter-grid--4 {
+    grid-template-columns: repeat(4, minmax(150px, 1fr)) auto;
+}
+
 .cf-filter-grid > * {
     min-width: 0;
 }
@@ -3231,7 +3278,9 @@ table.dataTable thead th.action-col {
         grid-column: 1 / -1;
     }
 
-    .cf-filter-grid {
+    .cf-filter-grid,
+    .cf-filter-grid--5,
+    .cf-filter-grid--4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -3244,7 +3293,9 @@ table.dataTable thead th.action-col {
     .cf-kpi-grid,
     .cf-kpi-grid--3,
     .cf-kpi-grid--2,
-    .cf-filter-grid {
+    .cf-filter-grid,
+    .cf-filter-grid--5,
+    .cf-filter-grid--4 {
         grid-template-columns: 1fr;
     }
 
@@ -3259,6 +3310,11 @@ table.dataTable thead th.action-col {
 
     .cf-filter-grid .cf-filter-actions .btn,
     .cf-filter-grid .cf-filter-actions a {
+        width: 100%;
+    }
+
+    .cashflow-cleanup-form,
+    .cashflow-cleanup-form .btn {
         width: 100%;
     }
 }

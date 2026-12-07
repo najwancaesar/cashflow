@@ -158,10 +158,10 @@ $formDisabled = empty($walletAktif) || (empty($kategoriByType['pemasukan']) && e
                     </div>
 
                     <div class="cashflow-table-page-actions">
-                        <form action="actions/aksi_recurring.php?act=g" method="post" class="d-inline">
+                        <form action="actions/aksi_recurring.php?act=g" method="post" class="m-0 cashflow-page-action-form">
                             <?= csrf_input() ?>
                             <button type="submit"
-                                class="btn btn-success"
+                                class="btn btn-success mb-0"
                                 data-confirm="true"
                                 data-confirm-title="Generate transaksi bulan ini?"
                                 data-confirm-text="Template aktif yang belum pernah digenerate pada bulan ini akan dibuat menjadi transaksi."
@@ -170,7 +170,7 @@ $formDisabled = empty($walletAktif) || (empty($kategoriByType['pemasukan']) && e
                                 <i class="fa fa-refresh" aria-hidden="true"></i> Generate Bulan Ini
                             </button>
                         </form>
-                        <button type="button" class="btn btn-secondary" id="btnTambahRecurring" data-bs-toggle="modal"
+                        <button type="button" class="btn btn-secondary mb-0" id="btnTambahRecurring" data-bs-toggle="modal"
                             data-bs-target="#modalRecurring" <?= $formDisabled ? 'disabled' : '' ?>>
                             <i class="fa fa-plus-circle" aria-hidden="true"></i> Tambah Template
                         </button>
@@ -178,7 +178,7 @@ $formDisabled = empty($walletAktif) || (empty($kategoriByType['pemasukan']) && e
 
                     <div class="table-responsive cashflow-table-scroll p-4 mx-2">
                         <?php if (empty($recurringRows)) { ?>
-                            <div class="border border-radius-lg p-4 text-center">
+                            <div class="border border-radius-lg p-4 text-center cashflow-empty-state">
                                 <i class="fa fa-refresh text-secondary mb-2" aria-hidden="true"></i>
                                 <p class="text-sm text-secondary mb-1">Belum ada template transaksi berulang.</p>
                                 <p class="text-xs text-secondary mb-0">Tambahkan template pertama untuk transaksi rutin seperti gaji, internet, atau subscription.</p>
@@ -318,14 +318,14 @@ $formDisabled = empty($walletAktif) || (empty($kategoriByType['pemasukan']) && e
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="id_recurring" id="id_recurring">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Nama Template</label>
                             <div class="input-group input-group-outline">
                                 <input type="text" name="nama_recurring" id="nama_recurring" class="form-control" maxlength="150" required>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Tipe Transaksi</label>
                             <div class="input-group input-group-outline">
                                 <select name="tipe_transaksi" id="tipe_transaksi" class="form-control" required>
@@ -334,7 +334,7 @@ $formDisabled = empty($walletAktif) || (empty($kategoriByType['pemasukan']) && e
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Kategori</label>
                             <div class="input-group input-group-outline">
                                 <select name="id_kategori" id="id_kategori_recurring" class="form-control" required>
@@ -346,9 +346,9 @@ $formDisabled = empty($walletAktif) || (empty($kategoriByType['pemasukan']) && e
                                     <?php } ?>
                                 </select>
                             </div>
-                            <small class="text-secondary">Kategori otomatis disaring sesuai tipe transaksi.</small>
+                            <small class="text-secondary d-block mt-1">Kategori otomatis disaring sesuai tipe transaksi.</small>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Wallet</label>
                             <div class="input-group input-group-outline">
                                 <select name="id_wallet" id="id_wallet_recurring" class="form-control" required>
@@ -361,20 +361,20 @@ $formDisabled = empty($walletAktif) || (empty($kategoriByType['pemasukan']) && e
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Jumlah</label>
                             <div class="input-group input-group-outline">
                                 <input type="text" name="jumlah" id="jumlah_recurring" class="form-control js-format-nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 500.000" required>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Tanggal Generate</label>
                             <div class="input-group input-group-outline">
                                 <input type="number" name="tanggal_generate" id="tanggal_generate" class="form-control" min="1" max="31" value="1" required>
                             </div>
-                            <small class="text-secondary">Jika tanggal melebihi jumlah hari bulan ini, sistem memakai hari terakhir bulan.</small>
+                            <small class="text-secondary d-block mt-1">Jika tanggal melebihi jumlah hari bulan ini, sistem memakai hari terakhir bulan.</small>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Status Transaksi Default</label>
                             <div class="input-group input-group-outline">
                                 <select name="status_transaksi_default" id="status_transaksi_default" class="form-control" required>
@@ -383,7 +383,7 @@ $formDisabled = empty($walletAktif) || (empty($kategoriByType['pemasukan']) && e
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Status Template</label>
                             <div class="input-group input-group-outline">
                                 <select name="is_active" id="is_active_recurring" class="form-control" required>
@@ -392,20 +392,20 @@ $formDisabled = empty($walletAktif) || (empty($kategoriByType['pemasukan']) && e
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Mulai Dari</label>
                             <div class="input-group input-group-outline">
                                 <input type="date" name="mulai_dari" id="mulai_dari" class="form-control" value="<?= htmlspecialchars($tanggalHariIni, ENT_QUOTES, 'UTF-8') ?>" required>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">Berakhir Pada</label>
                             <div class="input-group input-group-outline">
                                 <input type="date" name="berakhir_pada" id="berakhir_pada" class="form-control">
                             </div>
-                            <small class="text-secondary">Kosongkan jika template tidak punya tanggal akhir.</small>
+                            <small class="text-secondary d-block mt-1">Kosongkan jika template tidak punya tanggal akhir.</small>
                         </div>
-                        <div class="col-12 mb-3">
+                        <div class="col-12">
                             <label class="form-label">Catatan</label>
                             <div class="input-group input-group-outline">
                                 <textarea name="catatan" id="catatan_recurring" class="form-control" rows="3"></textarea>
