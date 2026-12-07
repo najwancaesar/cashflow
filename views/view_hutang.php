@@ -122,7 +122,7 @@ $sql = $stmtHutang->get_result();
 
                             <tr>
                                 <td class="align-middle text-center" data-order="<?= htmlspecialchars((string) $row['tanggal'], ENT_QUOTES, 'UTF-8') ?>">
-                                    <span class="text-secondary text-xs font-weight-bold"><?= htmlspecialchars($row['tanggal'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span class="text-secondary text-xs font-weight-bold"><?= htmlspecialchars(cashflow_format_date($row['tanggal']), ENT_QUOTES, 'UTF-8') ?></span>
                                 </td>
                                 <td>
                                     <p class="text-xs text-secondary mb-0"><?= htmlspecialchars($row['kreditur'], ENT_QUOTES, 'UTF-8') ?></p>
@@ -138,7 +138,7 @@ $sql = $stmtHutang->get_result();
                                     <p class="text-xs text-secondary mb-0"><?= htmlspecialchars(format_hutang_due_date($row['tanggal_jatuh_tempo'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
                                 </td>
                                 <td class="align-middle text-center text-sm">
-                                    <div class="d-flex flex-column align-items-end align-items-sm-center gap-1 cashflow-long-text">
+                                    <div class="d-flex flex-column align-items-start align-items-sm-center gap-1 cashflow-long-text">
                                     <?php if (($row['status'] ?? '') === 'selesai') { ?>
                                         <span class="badge badge-sm bg-gradient-success" style="cursor:pointer;"
                                             data-hutang-revert="true"

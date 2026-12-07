@@ -80,6 +80,84 @@
         innerScroll.appendChild(table);
     }
 
+    function normalizeDataTableControls(table) {
+        if (!table) {
+            return;
+        }
+
+        var wrapper = table.closest('.dataTables_wrapper');
+        if (!wrapper) {
+            return;
+        }
+
+        var searchInput = wrapper.querySelector('.dataTables_filter input');
+        if (searchInput && !searchInput.getAttribute('placeholder')) {
+            searchInput.setAttribute('placeholder', 'Ketik untuk mencari data...');
+        }
+
+        var lengthLabel = wrapper.querySelector('.dataTables_length label');
+        if (lengthLabel && !lengthLabel.dataset.cfNormalized) {
+            var lengthSelect = lengthLabel.querySelector('select');
+            if (lengthSelect) {
+                var prefixText = '';
+                var suffixText = '';
+                var seenSelect = false;
+
+                Array.prototype.slice.call(lengthLabel.childNodes).forEach(function (node) {
+                    if (node === lengthSelect) {
+                        seenSelect = true;
+                        return;
+                    }
+
+                    if (node.nodeType === 3) {
+                        var text = (node.textContent || '').trim();
+                        if (!seenSelect && text && !prefixText) {
+                            prefixText = text;
+                        } else if (seenSelect && text && !suffixText) {
+                            suffixText = text;
+                        }
+                        lengthLabel.removeChild(node);
+                    }
+                });
+
+                var prefixSpan = document.createElement('span');
+                prefixSpan.className = 'cf-dt-length-prefix';
+                prefixSpan.textContent = prefixText || 'Show';
+                lengthLabel.insertBefore(prefixSpan, lengthSelect);
+
+                var suffixSpan = document.createElement('span');
+                suffixSpan.className = 'cf-dt-length-suffix';
+                suffixSpan.textContent = suffixText || 'entries';
+                lengthLabel.appendChild(suffixSpan);
+            }
+            lengthLabel.dataset.cfNormalized = 'true';
+        }
+
+        var filterLabel = wrapper.querySelector('.dataTables_filter label');
+        if (filterLabel && !filterLabel.dataset.cfNormalized) {
+            var filterInput = filterLabel.querySelector('input');
+            if (filterInput) {
+                var filterText = '';
+
+                Array.prototype.slice.call(filterLabel.childNodes).forEach(function (node) {
+                    if (node.nodeType === 3) {
+                        var text = (node.textContent || '').trim();
+                        if (text && !filterText) {
+                            filterText = text;
+                        }
+                        filterLabel.removeChild(node);
+                    }
+                });
+
+                var labelSpan = document.createElement('span');
+                labelSpan.className = 'cf-dt-filter-label';
+                labelSpan.textContent = filterText || 'Search:';
+                filterLabel.insertBefore(labelSpan, filterInput);
+            }
+            filterLabel.dataset.cfNormalized = 'true';
+        }
+    }
+
     function setupDataTableToolbars() {
         if (!window.jQuery) {
             return;
@@ -90,6 +168,7 @@
         $(document).on('init.dt draw.dt', function (event, settings) {
             if (settings && settings.nTable) {
                 isolateDataTableScroll(settings.nTable);
+                normalizeDataTableControls(settings.nTable);
                 annotateResponsiveTable(settings.nTable);
             }
         });
@@ -97,6 +176,7 @@
         $(function () {
             $('table.dataTable, table[id="datatable"]').each(function () {
                 isolateDataTableScroll(this);
+                normalizeDataTableControls(this);
                 annotateResponsiveTable(this);
             });
         });
@@ -105,6 +185,7 @@
     function setupResponsiveTables() {
         document.querySelectorAll('.app-main-content table').forEach(function (table) {
             isolateDataTableScroll(table);
+            normalizeDataTableControls(table);
             annotateResponsiveTable(table);
         });
     }

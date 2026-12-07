@@ -323,8 +323,8 @@ $renderMobilePemasukanCard = function (array $row) use ($defaultWalletName, $def
                             <?php if (!empty($transaksiRows)) { ?>
                                 <div class="cashflow-toolbar-group cashflow-toolbar-data">
                                     <div class="w-100">
-                                        <label class="form-label fw-bold text-sm mb-2" for="mobilePemasukanSearch">Search:</label>
-                                        <input type="search" class="form-control mobile-transaction-search" id="mobilePemasukanSearch" data-target="#mobilePemasukanList" placeholder="Ketik untuk mencari data...">
+                                        <label class="form-label cashflow-mobile-search-label" for="mobilePemasukanSearch">Search:</label>
+                                        <input type="search" class="form-control mobile-transaction-search" id="mobilePemasukanSearch" data-target="#mobilePemasukanList" placeholder="Ketik untuk mencari data..." autocomplete="off">
                                     </div>
                                 </div>
                             <?php } ?>
